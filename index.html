@@ -934,13 +934,16 @@
                 .spse-meta{grid-template-columns:1fr}
                 .spse-page{padding:14px 10px 40px}
             }
-        </style>
+        
+.ppk-shell{max-width:1420px;margin:auto;padding:24px 4.5% 60px;font-size:13px}.ppk-panel{background:white;border:1px solid #e1e4e8;border-radius:8px;padding:18px}.ppk-panel h1{font-size:23px;margin:0 0 20px}.ppk-panel table{min-width:780px}.ppk-panel th,.ppk-panel td{font-size:12px;padding:14px 12px;border:1px solid #e5e7eb}.ppk-panel th{background:#f3f4f6}.ppk-panel input:not([type=radio]),.ppk-panel textarea,.ppk-panel select{font:inherit;border:1px solid #dfe2e6;border-radius:6px;padding:9px 12px;background:white;color:#344054}.ppk-panel .btn{font-size:13px;padding:10px 14px}.ppk-form-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start;margin:10px 12px}.ppk-form-row>label{font-weight:650;padding-top:8px}.ppk-form-row input:not([type=radio]),.ppk-form-row textarea{width:100%}.ppk-band{background:#f1f8fc;border:1px solid #69a7e2;border-left:4px solid #2d8ee9;border-radius:4px;padding:12px 14px;font-weight:700;margin:14px 0}.ppk-band span{display:inline-block;color:#2588ff;margin-right:10px}.ppk-warning{background:#fffaf0;border:1px solid #f2a320;border-left:4px solid #f2a320;padding:12px;margin:8px 0}.ppk-active-link{color:#315fd4;text-decoration:underline;font-weight:650;background:none;border:0;padding:0;text-align:left}.ppk-panel .empty{height:225px;text-align:center;vertical-align:middle;color:#818793}.ppk-panel .empty svg{display:block;margin:0 auto 18px}.ppk-panel .error{color:#b42318}.ppk-panel .btn:disabled{opacity:.5;cursor:not-allowed}.ppk-panel .muted{color:#667085}.ppk-footer{background:#f1f3f6;padding:30px 8%;display:flex;justify-content:space-between;color:#667085}.ppk-panel .table-wrap{border-radius:0}.ppk-panel input[type=radio]{accent-color:#315fd4}.ppk-panel .spse-name-link{font-size:13px}@media(max-width:800px){.ppk-form-row{grid-template-columns:1fr}.ppk-shell{padding:15px}.ppk-footer{display:block}}
+.ppk-outline{border-color:#d42c50;color:#d42c50;background:white}.ppk-outline:disabled{opacity:.65;cursor:not-allowed}.ppk-active-link{color:#315fd4;text-decoration:underline;cursor:pointer}.ppk-panel input[type=radio]:not(:disabled){cursor:pointer} </style>
     </head>
     <body>
         <div class="proto">
             <div><b>PROTOTYPE</b> · Profiling Penyedia</div>
             <div class="nav">
-                <button class="pbtn" data-s="ppk-entry">PPK · SPPBJ</button>
+                <button class="pbtn" data-s="ppk-entry">PPK · e-Kontrak / SPPBJ</button>
+                <button class="pbtn" data-s="ppk-evaluasi">PPK · Evaluasi</button>
                 <button class="pbtn" data-s="pokja-list">Pokja · List Peserta Evaluasi</button>
                 <button class="pbtn" data-s="entry2">Pokja · Detail Peserta</button>
                 <button class="pbtn" data-s="pokja-eligible">Dokumen Kualifikasi</button>
@@ -1364,6 +1367,7 @@
             ];
             function headerTitle(role, stage) {
                 document.querySelector("#roleLabel").textContent = role + " · " + stage;
+                if(role!=="PPK" && role!=="Paris Yolanda"){document.querySelector(".user b").textContent="Agus Iswahyudi";document.querySelector(".avatar").textContent="AI";}
             }
             function experienceTable(rows) {
                 return `<div class="table-wrap"><table class="profile-table"><thead><tr>
@@ -1568,7 +1572,7 @@
 
             function basePage(role, stage, eligible) {
                 headerTitle(role, stage);
-                return `<div class="shell"><div class="breadcrumb">Beranda › Informasi Tender › Dokumen Kualifikasi & Profil Penyedia</div><div class="title-row"><div><h1>Persyaratan Kualifikasi Peserta & Profil Penyedia</h1><p>[QA][Surat] Tender nilai Rp 500 Miliar Konsultansi Penyusunan Rencana Induk Jaringan...</p></div><div class="actions"><button class="btn">Panduan</button><button class="btn" onclick="go('print')">Cetak Dokumen Kualifikasi</button></div></div>
+                return `<div class="shell"><div class="breadcrumb">Beranda › Informasi Tender › Dokumen Kualifikasi & Profil Penyedia</div><div class="title-row"><div><h1>Persyaratan Kualifikasi Peserta dan Profil Penyedia</h1><p>[QA][Surat] Tender nilai Rp 500 Miliar Konsultansi Penyusunan Rencana Induk Jaringan...</p></div><div class="actions"><button class="btn">Panduan</button><button class="btn" onclick="go('print')">Cetak Dokumen Kualifikasi</button></div></div>
  ${eligible ? `<div class="notice"><strong>Informasi Profiling Penyedia</strong>Section berpenanda ungu merupakan informasi pendukung dari sistem terkait dan bukan bagian dari data yang disubmit penyedia pada Dokumen Kualifikasi.</div>` : `<div class="notice lock"><strong>Profiling Penyedia belum tersedia pada tahap ini</strong>${role.startsWith("Pokja") ? "Akses tersedia mulai tahap Pembukaan Dokumen Kualifikasi." : "Akses PPK tersedia pada tahap Penandatanganan Kontrak."}</div>`}
  <section class="card"><div class="card-head"><div><h2>Identitas Peserta</h2><p>Data identitas peserta pada Dokumen Kualifikasi.</p></div></div><div class="card-body"><div class="field-grid"><div class="field"><label>Nama</label><strong>DANUREKSA SARANA CIPTA</strong></div><div class="field"><label>Bentuk Usaha</label><strong>PERUSAHAAN_TERBATAS</strong></div><div class="field"><label>NPWP</label><strong>0032005415015000</strong></div><div class="field"><label>Alamat</label><strong>Jl. no sekolah kalibogor</strong></div><div class="field"><label>Kode Pos</label><strong>12210</strong></div><div class="field"><label>Telepon</label><strong>-</strong></div></div></div></section>
  <section class="card"><div class="card-head"><h2>Izin Usaha</h2></div><div class="card-body"><div class="field-grid"><div class="field"><label>NIB</label><strong>9120311015384</strong></div><div class="field"><label>Status</label><strong>Semur Hidup</strong></div><div class="field"><label>Kualifikasi</label><strong>Non Kecil</strong></div></div></div></section>
@@ -1927,39 +1931,52 @@
             window.updatePokjaComparisonSelection = updatePokjaComparisonSelection;
             window.openSelectedComparison = openSelectedComparison;
 
-            function ppkEntryPage() {
-                headerTitle("Paris Yolanda", "PPK · SPPBJ");
-                return `<div class="shell">
-                    <div class="breadcrumb">Beranda <span>›</span> Informasi Tender <span>›</span> SPPBJ</div>
-
-                    <div class="title-row">
-                        <div>
-                            <h1>Surat Penunjukan Penyedia Barang/Jasa</h1>
-                            <p>[QA-IRMA] Tender autocreate</p>
-                        </div>
-                    </div>
-
-                    <section class="card">
-                        <div class="card-head"><div><h2>Penyedia Pemenang</h2><p>PPK hanya memiliki akses ke penyedia pemenang pada tahap SPPBJ.</p></div></div>
-                        <div class="card-body">
-                            <div style="display:grid;grid-template-columns:220px 1fr;gap:10px 18px">
-                                <strong>Nama Penyedia</strong><span>ASURANSI SINAR MAS</span>
-                                <strong>Harga Terkoreksi</strong><span>Rp. 880.000.000,00</span>
-                                <strong>Status</strong><span><span class="badge green">Pemenang</span></span>
-                                <strong>Data Kualifikasi</strong>
-                                <span><button class="btn primary" onclick="go('ppk-eligible')">Dokumen Kualifikasi</button></span>
-                            </div>
-
-                            <div class="notice" style="margin-top:14px;margin-bottom:0">
-                                <strong>Entry Point PPK</strong>
-                                PPK dapat membuka Dokumen Kualifikasi + Profiling Penyedia untuk pemenang. Fitur perbandingan tidak tersedia untuk PPK.
-                            </div>
-                        </div>
-                    </section>
-                </div>`;
+            const ppkParticipants = [
+                ['NAMA PERUSAHAAN 0208010220133','1000208010220133'],
+                ['NAMA PERUSAHAAN 8120316131622','1008120316131622'],
+                ['KIRAI ABADI JAYA','0919281329009000'],
+                ['ABI PUTRA','0312630932443000'],
+                ['PERUSAHAAN PERSEROAN (PERSERO) PT. ADHI KARYA','0010016103093000'],
+                ['BERSINAR JESSTIVE MANDIRI','0717753313008000'],
+                ['NAMA PERUSAHAAN 1204220039663','1001204220039663'],
+                ['NAMA PERUSAHAAN 9120403871264','1009120403871264'],
+                ['NAMA PERUSAHAAN 8120410102025','1008120410102025']
+            ];
+            let activeWinner=0, draftWinner=0, ppkSelected=0, ppkChanging=false, ppkSaved=false, ppkOrigin='ppk-form', ppkStage='SPPBJ';
+            const ppkWithdrawn=new Set(), ppkReasons={}, ppkFields={attachment:'-',position:'PPK',guarantee:'0,00',days:'0'};
+            const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            function ppkHeader(stage){headerTitle('PPK',stage);document.querySelector('.user b').textContent='Paris Yolanda';document.querySelector('.avatar').textContent='PY';}
+            function ppkBand(t){return `<div class="ppk-band"><span>ⓘ</span>${t}</div>`;}
+            function ppkField(k,label,type='text',required=false){return `<div class="ppk-form-row"><label for="ppk-${k}">${label}${required?' <span style="color:#e12b4b">*</span>':''}</label><input id="ppk-${k}" type="${type}" value="${esc(ppkFields[k]||'')}" oninput="ppkFields['${k}']=this.value" ${required?'required':''}></div>`;}
+            function ppkEntryPage(){
+                ppkHeader('SPPBJ');
+                return `<div class="ppk-shell"><div class="breadcrumb">Paket Tender/Seleksi PPK › e-Kontrak</div><div class="ppk-panel"><h1>e-Kontrak</h1><div class="actions" style="justify-content:space-between;margin-bottom:18px"><div>Tampilan &nbsp; <select><option>25</option><option>50</option></select> &nbsp; data</div><label>Cari: &nbsp;<input aria-label="Cari" oninput="document.querySelector('#ppk-saved-row')?.classList.toggle('hidden',!document.querySelector('#ppk-saved-row').textContent.toLowerCase().includes(this.value.toLowerCase()))"></label></div><div class="table-wrap"><table><thead><tr>${['Nomor SPPBJ','Tanggal','Penyedia','Surat Perjanjian','Harga Kontrak','SSKK','SPMK/SPP','Pembayaran','Status','Penilaian'].map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${ppkSaved?`<tr id="ppk-saved-row"><td><a href="#ppk-form" onclick="event.preventDefault();go('ppk-form')" style="color:#315fd4;text-decoration:underline">${esc(ppkFields.number)}</a></td><td>${new Date(ppkFields.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</td><td>${esc(ppkParticipants[activeWinner][0])}</td><td><button class="btn ppk-outline" onclick="alert('Simulasi: proses Kontrak belum tersedia.')">Kontrak</button></td><td>–</td><td><button class="btn ppk-outline" disabled>SSKK</button></td><td><button class="btn ppk-outline" disabled>SPP</button></td><td><button class="btn ppk-outline" disabled>Pembayaran</button></td><td style="color:#315fd4">SPPBJ tersimpan</td><td><button class="btn ppk-outline" disabled>Penilaian</button></td></tr>`:`<tr><td colspan="10" class="empty"><svg width="130" height="100" viewBox="0 0 130 100"><rect x="12" y="16" width="86" height="72" rx="9" fill="#eeeff9"/><path d="M28 12h52v68H28z" fill="#d6daf1"/><path d="M35 28h35m-35 10h35m-35 10h25" stroke="#8291d0" stroke-width="4"/><circle cx="84" cy="55" r="23" fill="#f8f9ff" stroke="#626bb8" stroke-width="5"/><path d="M101 72l21 21" stroke="#525aa0" stroke-width="9" stroke-linecap="round"/></svg>Tidak ditemukan data yang sesuai</td></tr>`}</tbody></table></div><div style="display:flex;justify-content:space-between;margin:24px 0 12px;color:#818793"><span>Tampilan 1 sampai 25</span><span>‹ &nbsp; ›</span></div>${ppkSaved?``:`<button class="btn primary" onclick="go('ppk-form')">Tambah SPPBJ</button>`} <button class="btn" onclick="go('ppk-evaluasi')">Kembali</button></div></div>`;
             }
-
-
+            function ppkFormPage(){
+                ppkHeader('SPPBJ');
+                const rows=ppkParticipants.map((p,i)=>`<tr><td style="width:35px"><input aria-label="Pilih ${esc(p[0])}" type="radio" name="ppk-winner" ${i===draftWinner?'checked':''} ${ppkSaved||!ppkChanging||ppkWithdrawn.has(i)?'disabled':''} onchange="choosePpkWinner(${i})"></td><td style="min-width:150px">${i===draftWinner?`<button class="ppk-active-link" onclick="openPpkDoc(${i},'ppk-form')">${esc(p[0])}</button><div style="color:#e04438">* ${i===0?'Pemenang Hasil Evaluasi':'Pemenang Aktif (Pengganti)'}</div><button class="btn" style="padding:2px 5px;font-size:11px;background:#7e8795;color:white;border:0" onclick="openPpkDoc(${i},'ppk-form')">Dokumen Kualifikasi</button>`:esc(p[0])}${ppkWithdrawn.has(i)?'<div class="muted">Mengundurkan diri</div>':''}</td><td>${esc(p[1])}</td><td>aku************@mailnesia.com</td><td>Rp. 900.000.000,00</td><td></td></tr>`).join('');
+                return `<div class="ppk-shell"><div class="breadcrumb">Paket Tender PPK › <button class="spse-name-link" onclick="go('ppk-entry')">e-Kontrak</button> › SPPBJ</div><div class="ppk-panel">${ppkBand('Informasi Paket')}<div class="ppk-form-row"><label>Kode Tender</label><div>01M8V21AWCTTBVKESN4ECNS2PS</div></div><div class="ppk-form-row"><label>Nama Tender</label><div>[QA][RIA] Profiling Penyedia</div></div><div class="ppk-form-row"><label>Rencana Umum Pengadaan</label><div class="table-wrap"><table style="min-width:0"><thead><tr><th>Kode RUP</th><th>Nama Paket</th><th>Sumber Dana</th><th>Detail</th></tr></thead><tbody><tr><td>63734332</td><td>Penyediaan Motor Sampah Tahap 1 untuk Sarana Pengumpulan Sampah di Hulu di Kota Cimahi dan Kabupaten Indramayu</td><td>APBN</td><td>≡</td></tr></tbody></table></div></div><div class="ppk-form-row"><label>Harga Penawaran</label><div>Rp. 900.000.000,00</div></div>${ppkBand('Form Surat Penunjukan Penyedia Barang/Jasa (SPPBJ)')}${ppkField('number','No. SPPBJ','text',true)}${ppkField('attachment','Lampiran SPPBJ')}<div class="ppk-form-row"><span></span><i>Contoh pengisian: 1 berkas.<br>Isi dengan tanda (-) jika tidak ada</i></div>${ppkField('date','Tanggal SPPBJ','date',true)}${ppkField('city','Kota SPPBJ','text',true)}${ppkBand('Pihak Pertama')}<div class="ppk-form-row"><label>Nama PPK</label><div>Paris Yolanda</div></div><div class="ppk-form-row"><label>NIP PPK</label><div>1231414124</div></div>${ppkField('position','Jabatan PPK','text',true)}<div class="ppk-form-row"><label>Nama Satuan Kerja</label><div>PELAKSANAAN CIPTA KARYA WILAYAH II PROVINSI JAWA BARAT</div></div>${ppkField('address','Alamat Satuan Kerja','text',true)}${ppkBand('Informasi Pendukung')}<div class="ppk-form-row"><label>Penyedia <span style="color:#e12b4b">*</span></label><div><div class="table-wrap"><table><thead><tr><th></th><th>Pemenang</th><th>NPWP</th><th>Email</th><th>Harga Final</th><th>Undangan Kontrak</th></tr></thead><tbody>${rows}</tbody></table></div>${ppkChanging?`<div class="ppk-band">Pilih pemenang pengganti.</div>${draftWinner!==activeWinner?`<label for="withdraw-reason">Alasan pengunduran diri *</label><textarea id="withdraw-reason" rows="3" oninput="ppkFields.reason=this.value;document.querySelector('#reason-error').textContent=''" style="width:100%;margin:6px 0">${esc(ppkFields.reason||'')}</textarea><div id="reason-error" class="error"></div>`:``}<button class="btn" onclick="cancelPpkChange()">Batal perubahan</button>`:ppkSaved?``:`<div class="ppk-band">Jika Pemenang mengundurkan diri, <button class="spse-name-link" onclick="startPpkChange()">klik di sini</button> untuk memilih Pemenang cadangan berikutnya.</div>`}${Object.keys(ppkReasons).length?`<div class="muted">Riwayat pengunduran diri (simulasi): ${Object.entries(ppkReasons).map(([i,r])=>esc(ppkParticipants[i][0])+': '+esc(r)).join(' · ')}</div>`:''}</div></div>${ppkField('guarantee','Nilai Jaminan Pelaksanaan (Rp)')}<div class="ppk-form-row"><span></span><div class="ppk-warning">⚠ Gunakan koma untuk pemisah desimal.</div></div>${ppkField('days','Masa Berlaku Jaminan Pelaksanaan (hari)')}<div class="ppk-form-row"><label>Tembusan</label><div>${ppkFields.cc!==undefined?`<input value="${esc(ppkFields.cc)}" oninput="ppkFields.cc=this.value">`:''}<button class="btn" onclick="ppkFields.cc='';render('ppk-form')">＋ Tambah Tembusan</button></div></div><div class="actions">${ppkSaved?``:`<button class="btn primary" onclick="savePpkForm()">▣ Simpan</button>`}<button class="btn" onclick="go('ppk-entry')">Kembali</button></div><div class="ppk-warning">⚠ * Wajib Diisi</div></div></div>`;
+            }
+            function startPpkChange(){if(ppkSaved)return;ppkChanging=true;draftWinner=activeWinner;ppkFields.reason='';render('ppk-form');}
+            function cancelPpkChange(){draftWinner=activeWinner;ppkChanging=false;ppkFields.reason='';render('ppk-form');}
+            function choosePpkWinner(i){if(ppkSaved||!ppkChanging||ppkWithdrawn.has(i))return;draftWinner=i;if(i===activeWinner)ppkFields.reason='';render('ppk-form');}
+            function savePpkForm(){if(ppkSaved)return;if(draftWinner!==activeWinner&&!(ppkFields.reason||'').trim()){document.querySelector('#reason-error').textContent='Alasan pengunduran diri wajib diisi.';document.querySelector('#withdraw-reason').focus();return;}const missing=[...document.querySelectorAll('.ppk-panel input[required]')].find(x=>!x.value.trim());if(missing){missing.reportValidity();missing.focus();return;}if(draftWinner!==activeWinner){ppkReasons[activeWinner]=ppkFields.reason.trim();ppkWithdrawn.add(activeWinner);activeWinner=draftWinner;}ppkChanging=false;ppkFields.reason='';ppkSaved=true;go('ppk-entry');}
+            function openPpkDoc(i,origin){ppkSelected=i;ppkOrigin=origin;potentialPage=1;go('ppk-eligible');}
+            function ppkEvaluationPage(){
+                ppkHeader(ppkStage);
+                return `<div class="spse-page"><div class="spse-breadcrumb">Beranda › Informasi Tender</div><div class="spse-tabs">${['Informasi Tender','Pertanyaan & Penjelasan','Penawaran Peserta','Evaluasi','Sanggahan'].map(t=>`<div class="spse-tab ${t==='Evaluasi'?'active':''}">${t}</div>`).join('')}</div><div class="spse-main-card"><div class="spse-title">Evaluasi [QA][RIA] Profiling Penyedia</div><div class="spse-info"><div class="i">i</div>Klik pada Nama Peserta untuk melihat detail evaluasi.</div><div class="spse-meta"><strong>Kode Tender</strong><span>01M8V21AWCTTBVKESN4ECNS2PS</span><strong>Nama Paket</strong><span>[QA][RIA] Profiling Penyedia</span><strong>Nilai HPS</strong><span>Rp. 920.000.000,00</span></div><div class="spse-panel"><div class="spse-panel-title">Hasil Evaluasi</div><div class="spse-table-wrap"><table class="spse-eval-table"><thead><tr><th>No</th><th>Nama Peserta</th><th>Harga Penawaran</th><th>Harga Terkoreksi</th>${['A','K','T','H','B','P'].map(x=>`<th><span class="spse-status ${x.toLowerCase()}">${x}</span></th>`).join('')}</tr></thead><tbody>${ppkParticipants.map((p,i)=>`<tr><td>${i+1}</td><td><button class="spse-name-link" onclick="ppkSelected=${i};ppkOrigin='ppk-detail';go('ppk-detail')">${esc(p[0])}</button>${ppkWithdrawn.has(i)?'<div class="sub">Mengundurkan diri</div>':''}</td><td>Rp. 900.000.000,00</td><td>Rp. 900.000.000,00</td>${Array(5).fill('<td class="spse-check">✓</td>').join('')}<td>${i===activeWinner?'<span class="spse-star">☆</span>':''}</td></tr>`).join('')}</tbody></table></div><div class="spse-legend">A Evaluasi Administrasi · K Evaluasi Kualifikasi · T Evaluasi Teknis · H Evaluasi Harga/Biaya · B Pembuktian Kualifikasi · P Pemenang</div></div><div class="actions" style="margin-top:16px"><button class="btn" onclick="go('ppk-entry')">e-Kontrak</button><label>Simulasi tahap: <select onchange="ppkStage=this.value;render('ppk-evaluasi')">${['Sebelum SPPBJ','SPPBJ','Penandatanganan Kontrak','Setelah Penandatanganan Kontrak selesai'].map(t=>`<option ${t===ppkStage?'selected':''}>${t}</option>`).join('')}</select></label></div></div></div>`;
+            }
+            function ppkEligible(){return ppkSelected===(ppkOrigin==='ppk-form'&&ppkStage==='SPPBJ'?draftWinner:activeWinner)&&['SPPBJ','Penandatanganan Kontrak'].includes(ppkStage);}
+            function ppkDetailPage(){const name=esc(ppkParticipants[ppkSelected][0]);let h=entryPoint2();ppkHeader(ppkStage);h=h.replaceAll('ASURANSI SINAR MAS',name).replace("go('pokja-list')","go('ppk-evaluasi')").replace("go('pokja-eligible')","openPpkDoc(ppkSelected,'ppk-detail')");if(ppkSelected!==activeWinner||!['SPPBJ','Penandatanganan Kontrak'].includes(ppkStage))h=h.replace('Data Kualifikasi dan Profil Penyedia','Data Kualifikasi').replace(/<div class="notice">[\s\S]*?<\/div>/,'');return h;}
+            function ppkDocPage(){
+                const eligible=ppkEligible(), p=ppkParticipants[ppkSelected];let h=basePage('PPK',ppkStage,eligible);ppkHeader(ppkStage);
+                h=h.replaceAll('DANUREKSA SARANA CIPTA',esc(p[0])).replaceAll('0032005415015000',esc(p[1])).replace('Jl. no sekolah kalibogor','—').replace('9120311015384','—').replace('12210','—').replace(/<div class="match-alert">[\s\S]*?<\/ul><\/div><\/div>/g,'').replace(/<div class="notice lock">[\s\S]*?<\/div>/,'');
+                // Existing sample histories are demonstration fixtures, not verified supplier records.
+                h=h.replace('<div class="title-row">',`<div class="notice">Data contoh untuk simulasi prototype; bukan data aktual penyedia.</div><div class="title-row">`).replace('<div class="actions"><button class="btn">Panduan</button>',`<div class="actions"><button class="btn" onclick="go(ppkOrigin)">Kembali</button><button class="btn">Panduan</button>`).replace("onclick=\"go('print')\"","onclick=\"window.print()\"");
+                if(!eligible)h=h.replaceAll(' & Profil Penyedia','').replaceAll(' dan Profil Penyedia','');
+                if(ppkStage!=='SPPBJ')h=h.replace(/<button class="btn" onclick="redirect\('VMS[^\"]*\)">[^<]*<\/button>/g,'').replace(/<section class="card profile-only">\s*<div class="card-head">\s*<div><h2>Identitas Penyedia<\/h2>[\s\S]*?<\/section>/,'');
+                return h;
+            }
             function printPage() {
                 headerTitle("Pokja Pemilihan", "Cetak Dokumen Kualifikasi");
                 return `<div class="print-sheet">
@@ -2131,10 +2148,11 @@
             window.toggleCompareSection = toggleCompareSection;
 
             function redirect(label) {
-                alert("Simulasi redirect ke: " + label);
+                if(location.hash==="#ppk-eligible" && (!ppkEligible() || (label.startsWith("VMS") && ppkStage!=="SPPBJ"))) return;
+                alert("Simulasi redirect ke: " + label + (location.hash==="#ppk-eligible" ? " · " + ppkParticipants[ppkSelected][0] : ""));
             }
             function redirectBlacklist() {
-                alert("Simulasi redirect ke daftar-hitam.inaproc.id dengan filter nama: DANUREKSA SARANA CIPTA");
+                alert("Simulasi redirect ke daftar-hitam.inaproc.id dengan filter nama: " + (location.hash==="#ppk-eligible" ? ppkParticipants[ppkSelected][0] : "DANUREKSA SARANA CIPTA"));
             }
             function render(view) {
                 document.querySelectorAll(".pbtn").forEach((b) => b.classList.toggle("active", b.dataset.s === view));
@@ -2150,8 +2168,12 @@
                     document.querySelector("#app").innerHTML = entryPoint2();
                     return;
                 }
+                if (view === "ppk-form") { ppkStage="SPPBJ"; document.querySelector("#app").innerHTML=ppkFormPage(); return; }
+                if (view === "ppk-evaluasi") { document.querySelector("#app").innerHTML=ppkEvaluationPage(); return; }
+                if (view === "ppk-detail") { document.querySelector("#app").innerHTML=ppkDetailPage(); return; }
+                if (view === "ppk-eligible") { document.querySelector("#app").innerHTML=ppkDocPage(); return; }
                 if (view === "ppk-entry") {
-                    document.querySelector("#app").innerHTML = ppkEntryPage();
+                    ppkStage="SPPBJ"; document.querySelector("#app").innerHTML = ppkEntryPage();
                     return;
                 }
                 if (view === "print") {

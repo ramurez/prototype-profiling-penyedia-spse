@@ -1,0 +1,2181 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Prototype Dokumen Kualifikasi + Profiling Penyedia</title>
+        <style>
+            :root {
+                --red: #e12b4b;
+                --ink: #1f2937;
+                --muted: #667085;
+                --line: #e6e8ec;
+                --blue: #315fd4;
+                --amber: #a15c08;
+                --amberbg: #fff7e8;
+                --green: #0a7a55;
+                --greenbg: #ecfdf3;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                font:
+                    12px/1.45 Inter,
+                    ui-sans-serif,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    sans-serif;
+                color: var(--ink);
+                background: #f6f7f9;
+            }
+            button {
+                font: inherit;
+                cursor: pointer;
+            }
+            .hidden {
+                display: none !important;
+            }
+            .proto {
+                position: sticky;
+                top: 0;
+                z-index: 99;
+                background: #fff7cc;
+                border-bottom: 1px solid #ead36d;
+                padding: 7px 16px;
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                align-items: center;
+                color: #6b5600;
+                font-size: 11px;
+            }
+            .proto .nav {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+            .pbtn {
+                border: 1px solid #d8bf54;
+                background: #fffdf5;
+                border-radius: 6px;
+                padding: 5px 8px;
+                font-weight: 700;
+                color: #6b5600;
+            }
+            .pbtn.active {
+                background: #6b5600;
+                color: #fff;
+            }
+            .topline {
+                height: 28px;
+                background: #f1f3f6;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .inner,
+            .shell {
+                max-width: 1280px;
+                margin: auto;
+            }
+            .topline .inner {
+                height: 28px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 22px;
+                color: #737b88;
+                font-size: 10px;
+            }
+            .header {
+                height: 72px;
+                background: #fff;
+                border-bottom: 1px solid var(--line);
+            }
+            .header .inner {
+                height: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 22px;
+            }
+            .brand {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+            .logo {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: var(--red);
+                color: #fff;
+                display: grid;
+                place-items: center;
+                font-weight: 900;
+            }
+            .brand b {
+                font-size: 15px;
+            }
+            .brand span {
+                color: var(--red);
+            }
+            .header-left {
+                display: flex;
+                align-items: center;
+            }
+            .mainnav {
+                display: flex;
+                gap: 24px;
+                margin-left: 34px;
+            }
+            .mainnav a {
+                height: 72px;
+                display: flex;
+                align-items: center;
+                font-weight: 700;
+                color: #505968;
+                border-bottom: 3px solid transparent;
+            }
+            .mainnav a.active {
+                border-color: var(--red);
+                color: #111827;
+            }
+            .user {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+            }
+            .avatar {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: #e8eaee;
+                display: grid;
+                place-items: center;
+                font-weight: 800;
+            }
+            .user small {
+                display: block;
+                color: #8a93a2;
+                font-size: 9px;
+            }
+            .shell {
+                padding: 24px 22px 60px;
+            }
+            .breadcrumb {
+                color: #4d67c9;
+                font-size: 10px;
+                margin-bottom: 14px;
+            }
+            .title-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                align-items: flex-start;
+                margin-bottom: 14px;
+            }
+            .title-row h1 {
+                font-size: 18px;
+                margin: 0 0 3px;
+            }
+            .title-row p {
+                margin: 0;
+                color: var(--muted);
+            }
+            .actions {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 7px 10px;
+                border: 1px solid #d0d5dd;
+                background: #fff;
+                border-radius: 6px;
+                color: #344054;
+                font-weight: 700;
+                font-size: 10px;
+            }
+            .btn.primary {
+                background: var(--red);
+                border-color: var(--red);
+                color: #fff;
+            }
+            .notice {
+                background: #f4f7ff;
+                border: 1px solid #cad6f8;
+                border-radius: 7px;
+                padding: 10px 12px;
+                color: #42557a;
+                margin-bottom: 14px;
+            }
+            .notice strong {
+                display: block;
+                margin-bottom: 3px;
+            }
+            .notice.lock {
+                background: #f8fafc;
+                border-style: dashed;
+                border-color: #cbd5e1;
+                color: #64748b;
+            }
+            .card {
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 7px;
+                margin-bottom: 12px;
+                overflow: hidden;
+            }
+            .card-head {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                align-items: center;
+                padding: 12px 14px;
+                border-bottom: 1px solid var(--line);
+            }
+            .card-head h2 {
+                font-size: 13px;
+                margin: 0;
+            }
+            .card-head p {
+                font-size: 10px;
+                color: var(--muted);
+                margin: 3px 0 0;
+            }
+            .card-body {
+                padding: 13px 14px;
+            }
+            .section-label {
+                padding: 9px 12px;
+                border-left: 3px solid var(--red);
+                background: #fff8fa;
+                margin: 18px 0 10px;
+                font-weight: 800;
+                color: #7a2537;
+            }
+            .field-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px 22px;
+            }
+            .field label {
+                display: block;
+                color: #7a8391;
+                font-size: 9px;
+                margin-bottom: 3px;
+            }
+            .field strong {
+                font-size: 11px;
+            }
+            .table-wrap {
+                overflow: auto;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 900px;
+            }
+            th {
+                background: #f7f8fa;
+                color: #4b5563;
+                font-size: 9px;
+                text-align: left;
+                padding: 8px 9px;
+                border-bottom: 1px solid var(--line);
+                white-space: nowrap;
+            }
+            td {
+                padding: 9px;
+                border-bottom: 1px solid #edf0f3;
+                vertical-align: top;
+                font-size: 10px;
+            }
+            tbody tr:last-child td {
+                border-bottom: 0;
+            }
+            .name {
+                font-weight: 800;
+            }
+            .sub {
+                font-size: 9px;
+                color: var(--muted);
+                margin-top: 2px;
+            }
+            .badge {
+                display: inline-flex;
+                padding: 3px 6px;
+                border-radius: 999px;
+                font-size: 9px;
+                font-weight: 750;
+                border: 1px solid var(--line);
+                background: #f8fafc;
+            }
+            .badge.amber {
+                color: var(--amber);
+                background: var(--amberbg);
+                border-color: #efd39e;
+            }
+            .badge.green {
+                color: var(--green);
+                background: var(--greenbg);
+                border-color: #bde7d5;
+            }
+            .profile-only {
+                border-left: 3px solid #7b61d1;
+            }
+            .profile-only .card-head {
+                background: #fbfaff;
+            }
+            .profile-note {
+                font-size: 9px;
+                color: #6c63a8;
+                font-weight: 700;
+            }
+            .summary-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .summary-box {
+                border: 1px solid var(--line);
+                border-radius: 7px;
+                padding: 12px;
+                background: #fff;
+            }
+            .summary-box .summary-label {
+                font-size: 9px;
+                color: var(--muted);
+                margin-bottom: 4px;
+            }
+            .summary-box .summary-value {
+                font-size: 18px;
+                font-weight: 900;
+                line-height: 1.2;
+            }
+            .summary-box .summary-desc {
+                font-size: 9px;
+                color: var(--muted);
+                margin-top: 4px;
+            }
+            .profile-summary-row{
+                display:grid;
+                grid-template-columns:repeat(3,minmax(0,1fr));
+                gap:10px;
+            }
+            .profile-summary-row.two{
+                grid-template-columns:repeat(2,minmax(0,1fr));
+            }
+            .profile-direct{
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:12px;
+                flex-wrap:wrap;
+                padding:4px 0;
+            }
+            .profile-direct .text{
+                min-width:0;
+            }
+            .profile-direct .text strong{
+                display:block;
+                margin-bottom:3px;
+            }
+            .profile-direct .text span{
+                color:var(--muted);
+                font-size:10px;
+            }
+            .profile-summary-card{
+                border:1px solid var(--line);
+                border-radius:7px;
+                padding:12px;
+                background:#fff;
+            }
+            .profile-summary-card .label{
+                color:var(--muted);
+                font-size:9px;
+                margin-bottom:4px;
+            }
+            .profile-summary-card .value{
+                font-size:17px;
+                font-weight:900;
+                line-height:1.25;
+            }
+            .profile-summary-card .desc{
+                color:var(--muted);
+                font-size:9px;
+                margin-top:4px;
+            }
+            .profile-summary-card .status-active{
+                color:#b42318;
+            }
+            .eval-table-note{
+                background:#eef6ff;
+                border:1px solid #84b8ff;
+                border-left:4px solid #2f80ed;
+                border-radius:4px;
+                padding:12px 14px;
+                margin-bottom:16px;
+                color:#344054;
+            }
+            .legend{
+                display:flex;
+                gap:10px;
+                flex-wrap:wrap;
+                margin-top:10px;
+                color:#475467;
+                font-size:9px;
+            }
+            .legend b{
+                display:inline-flex;
+                width:18px;height:18px;
+                border-radius:4px;
+                align-items:center;justify-content:center;
+                margin-right:4px;
+                color:#fff;
+                background:#344054;
+            }
+
+            .summary-action {
+                margin-top: 12px;
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            .kpi-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .kpi {
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 10px;
+            }
+            .kpi .label {
+                color: var(--muted);
+                font-size: 9px;
+            }
+            .kpi .value {
+                font-size: 19px;
+                font-weight: 900;
+                margin: 2px 0;
+            }
+            .compare-grid {
+                display: grid;
+                grid-template-columns: 170px repeat(3, minmax(240px, 1fr));
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                overflow: auto;
+            }
+            .cc {
+                padding: 9px;
+                border-right: 1px solid var(--line);
+                border-bottom: 1px solid var(--line);
+                font-size: 10px;
+            }
+            .cc.label {
+                background: #f7f8fa;
+                font-weight: 800;
+            }
+            .cc.head {
+                background: #fff7f9;
+                font-weight: 800;
+            }
+            .cs {
+                grid-column: 1/-1;
+                background: #344054;
+                color: #fff;
+                font-weight: 800;
+                padding: 8px 9px;
+                font-size: 10px;
+            }
+            .print-sheet {
+                max-width: 980px;
+                margin: 24px auto;
+                background: #fff;
+                padding: 26px 30px;
+                border: 1px solid var(--line);
+            }
+            .print-sheet h1 {
+                font-size: 18px;
+                margin: 0 0 6px;
+            }
+            .print-sheet h2 {
+                font-size: 12px;
+                margin: 18px 0 8px;
+            }
+            .print-meta {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px 20px;
+                margin: 14px 0;
+            }
+            .print-meta div {
+                font-size: 10px;
+            }
+            .print-meta b {
+                display: block;
+                color: #667085;
+                font-size: 9px;
+                margin-bottom: 2px;
+            }
+            @media print {
+                .proto,
+                .topline,
+                .header {
+                    display: none !important;
+                }
+                .print-sheet {
+                    border: 0;
+                    margin: 0;
+                    max-width: none;
+                    padding: 0;
+                }
+                .btn {
+                    display: none !important;
+                }
+            }
+
+            .match-alert {
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                border: 1px solid #ef4444;
+                background: #fff7f7;
+                color: #7f1d1d;
+                padding: 12px 14px;
+                border-radius: 6px;
+                margin-top: 12px;
+            }
+            .match-alert .icon {
+                flex: 0 0 auto;
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                background: #ef4444;
+                color: #fff;
+                display: grid;
+                place-items: center;
+                font-weight: 900;
+            }
+            .match-alert ul {
+                margin: 0;
+                padding-left: 18px;
+            }
+            .profile-table td,
+            .profile-table th {
+                vertical-align: top;
+            }
+            .profile-table .address {
+                color: var(--muted);
+                font-size: 9px;
+                margin-top: 2px;
+                line-height: 1.35;
+            }
+
+            .compare-grid.five {
+                grid-template-columns: 170px repeat(5, minmax(220px, 1fr));
+            }
+            .compare-list {
+                display: grid;
+                gap: 7px;
+            }
+            .compare-item {
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 8px;
+                background: #fff;
+            }
+            .compare-item strong {
+                display: block;
+                font-size: 10px;
+            }
+            .compare-item span {
+                display: block;
+                color: var(--muted);
+                font-size: 9px;
+                margin-top: 2px;
+            }
+            .compare-hidden.hidden {
+                display: none;
+            }
+            .expand-btn {
+                margin-top: 8px;
+            }
+
+            .selection-bar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 12px;
+                margin: 12px 0;
+                border: 1px solid #c8d7f8;
+                border-radius: 7px;
+                background: #eef4ff;
+            }
+            .selection-bar .left {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            .selection-count {
+                font-weight: 800;
+                color: #344054;
+            }
+            .compare-checkbox {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+            }
+            .compare-checkbox:disabled {
+                cursor: not-allowed;
+            }
+            @media (max-width: 800px) {
+                .field-grid,
+                .summary-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .summary-box {
+                border: 1px solid var(--line);
+                border-radius: 7px;
+                padding: 12px;
+                background: #fff;
+            }
+            .summary-box .summary-label {
+                font-size: 9px;
+                color: var(--muted);
+                margin-bottom: 4px;
+            }
+            .summary-box .summary-value {
+                font-size: 18px;
+                font-weight: 900;
+                line-height: 1.2;
+            }
+            .summary-box .summary-desc {
+                font-size: 9px;
+                color: var(--muted);
+                margin-top: 4px;
+            }
+            .profile-summary-row{
+                display:grid;
+                grid-template-columns:repeat(3,minmax(0,1fr));
+                gap:10px;
+            }
+            .profile-summary-row.two{
+                grid-template-columns:repeat(2,minmax(0,1fr));
+            }
+            .profile-direct{
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:12px;
+                flex-wrap:wrap;
+                padding:4px 0;
+            }
+            .profile-direct .text{
+                min-width:0;
+            }
+            .profile-direct .text strong{
+                display:block;
+                margin-bottom:3px;
+            }
+            .profile-direct .text span{
+                color:var(--muted);
+                font-size:10px;
+            }
+            .profile-summary-card{
+                border:1px solid var(--line);
+                border-radius:7px;
+                padding:12px;
+                background:#fff;
+            }
+            .profile-summary-card .label{
+                color:var(--muted);
+                font-size:9px;
+                margin-bottom:4px;
+            }
+            .profile-summary-card .value{
+                font-size:17px;
+                font-weight:900;
+                line-height:1.25;
+            }
+            .profile-summary-card .desc{
+                color:var(--muted);
+                font-size:9px;
+                margin-top:4px;
+            }
+            .profile-summary-card .status-active{
+                color:#b42318;
+            }
+            .eval-table-note{
+                background:#eef6ff;
+                border:1px solid #84b8ff;
+                border-left:4px solid #2f80ed;
+                border-radius:4px;
+                padding:12px 14px;
+                margin-bottom:16px;
+                color:#344054;
+            }
+            .legend{
+                display:flex;
+                gap:10px;
+                flex-wrap:wrap;
+                margin-top:10px;
+                color:#475467;
+                font-size:9px;
+            }
+            .legend b{
+                display:inline-flex;
+                width:18px;height:18px;
+                border-radius:4px;
+                align-items:center;justify-content:center;
+                margin-right:4px;
+                color:#fff;
+                background:#344054;
+            }
+
+            .summary-action {
+                margin-top: 12px;
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            .kpi-grid {
+                    grid-template-columns: 1fr;
+                }
+                .mainnav {
+                    display: none;
+                }
+                .shell {
+                    padding: 18px 12px 50px;
+                }
+                .title-row {
+                    flex-direction: column;
+                }
+                .proto {
+                    position: static;
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+
+            .spse-page{
+                max-width:1180px;
+                margin:0 auto;
+                padding:20px 18px 60px;
+            }
+            .spse-breadcrumb{
+                color:#315fd4;
+                font-size:12px;
+                margin:10px 0 22px;
+            }
+            .spse-tabs{
+                display:flex;
+                gap:34px;
+                border-bottom:1px solid #e5e7eb;
+                margin-bottom:20px;
+                padding:0 10px;
+            }
+            .spse-tab{
+                padding:14px 0 12px;
+                color:#7b8494;
+                font-weight:700;
+                font-size:12px;
+                border-bottom:3px solid transparent;
+            }
+            .spse-tab.active{
+                color:#202938;
+                border-color:#e12b4b;
+            }
+            .spse-main-card{
+                background:#fff;
+                border:1px solid #e4e7ec;
+                border-radius:8px;
+                padding:14px;
+            }
+            .spse-title{
+                font-size:17px;
+                font-weight:800;
+                margin:2px 0 14px;
+            }
+            .spse-info{
+                background:#f0f7ff;
+                border:1px solid #66a9ff;
+                border-left:4px solid #2588ff;
+                border-radius:4px;
+                padding:12px 14px;
+                margin-bottom:14px;
+                display:flex;
+                align-items:center;
+                gap:10px;
+                color:#3f4d63;
+            }
+            .spse-info .i{
+                width:22px;height:22px;
+                border-radius:50%;
+                border:2px solid #2588ff;
+                color:#2588ff;
+                display:grid;place-items:center;
+                font-weight:900;
+                flex:0 0 auto;
+            }
+            .spse-meta{
+                display:grid;
+                grid-template-columns:220px 1fr;
+                gap:8px 18px;
+                padding:0 16px 14px;
+                font-size:11px;
+            }
+            .spse-meta strong{font-weight:800}
+            .spse-panel{
+                border:1px solid #e3e6eb;
+                border-radius:8px;
+                overflow:hidden;
+                margin-top:4px;
+            }
+            .spse-panel-title{
+                background:#f5f6f8;
+                padding:10px 14px;
+                font-weight:800;
+                font-size:11px;
+            }
+            .spse-table-wrap{padding:12px 14px 0;overflow:auto}
+            .spse-eval-table{
+                width:100%;
+                border-collapse:collapse;
+                min-width:900px;
+                font-size:11px;
+            }
+            .spse-eval-table th{
+                background:#f6f7f9;
+                color:#465066;
+                font-size:10px;
+                padding:12px 10px;
+                border-bottom:1px solid #e5e7eb;
+            }
+            .spse-eval-table td{
+                padding:13px 10px;
+                border-bottom:1px solid #edf0f3;
+                vertical-align:middle;
+            }
+            .spse-name-link{
+                background:none;
+                border:0;
+                padding:0;
+                color:#315fd4;
+                font-weight:700;
+                cursor:pointer;
+            }
+            .spse-name-link:hover{text-decoration:underline}
+            .spse-status{
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                width:18px;height:18px;
+                border-radius:4px;
+                font-weight:800;
+                font-size:10px;
+                color:#fff;
+                background:#344054;
+            }
+            .spse-status.k{background:#f04438}
+            .spse-status.h{background:#12b76a}
+            .spse-status.b{background:#f04438}
+            .spse-status.p{background:#f79009}
+            .spse-check{
+                color:#12b76a;
+                font-weight:900;
+                font-size:13px;
+            }
+            .spse-star{
+                color:#f79009;
+                font-size:15px;
+            }
+            .spse-legend{
+                display:flex;
+                flex-wrap:wrap;
+                gap:7px 12px;
+                padding:8px 14px 14px;
+                font-size:10px;
+                color:#475467;
+            }
+            .spse-compare{
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:10px;
+                flex-wrap:wrap;
+                padding:10px 14px;
+                border-top:1px solid #edf0f3;
+                background:#fbfcfd;
+            }
+            .spse-compare .hint{
+                font-size:10px;
+                color:#667085;
+            }
+            .spse-approval{
+                margin-top:10px;
+            }
+            @media(max-width:800px){
+                .spse-tabs{gap:18px;overflow:auto}
+                .spse-meta{grid-template-columns:1fr}
+                .spse-page{padding:14px 10px 40px}
+            }
+        </style>
+    </head>
+    <body>
+        <div class="proto">
+            <div><b>PROTOTYPE</b> · Profiling Penyedia</div>
+            <div class="nav">
+                <button class="pbtn" data-s="ppk-entry">PPK · SPPBJ</button>
+                <button class="pbtn" data-s="pokja-list">Pokja · List Peserta Evaluasi</button>
+                <button class="pbtn" data-s="entry2">Pokja · Detail Peserta</button>
+                <button class="pbtn" data-s="pokja-eligible">Dokumen Kualifikasi</button>
+                <button class="pbtn" data-s="compare">Bandingkan Profiling</button>
+            </div>
+        </div>
+        <div class="topline">
+            <div class="inner">
+                <span>Produk & Hukum · Pusat Bantuan · Pengumuman & Berita</span><span>ID · Bahasa</span>
+            </div>
+        </div>
+        <header class="header">
+            <div class="inner">
+                <div class="header-left">
+                    <div class="brand">
+                        <div class="logo">▦</div>
+                        <div>
+                            <b><span>INA</span>PROC</b>
+                            <div class="sub">SPSE V5 BETA</div>
+                        </div>
+                    </div>
+                    <nav class="mainnav"><a class="active">Beranda</a><a>Daftar Paket</a></nav>
+                </div>
+                <div class="user">
+                    <span>🔔</span>
+                    <div class="avatar">AI</div>
+                    <div><b>Agus Iswahyudi</b><small id="roleLabel">Pokja / PPK</small></div>
+                </div>
+            </div>
+        </header>
+        <main id="app"></main>
+        <script>
+            const completed = [
+                [
+                    "Tender konstruksi 1M",
+                    "Jakarta",
+                    "Provinsi Banten",
+                    "Kawasan Pusat, Jl. Syekh Moh. Nawawi Albantani No.1, Sukajaya, Kec. Curug, Kota Serang, Banten 42111",
+                    "1 Juli 2026",
+                    "Rp 1.000.000.000",
+                    "324324325325325",
+                    "jakarta",
+                    "-",
+                ],
+                [
+                    "[QA][Surat] Pekerjaan Konsultansi IT Masterplan",
+                    "Sulawesi",
+                    "Kementerian Imigrasi dan Pemasyarakatan",
+                    "Jl. HR Rasuna Said, Jakarta Selatan",
+                    "19 Agustus 2026",
+                    "Rp 880.000.000",
+                    "PKT-2025-01921",
+                    "-",
+                    "Non Kecil",
+                ],
+                [
+                    "[QA][Surat] Jasa Konsultansi Penyusunan Rencana Induk",
+                    "Cirebon",
+                    "Kota Cirebon",
+                    "Jl. Siliwangi No.84, Cirebon",
+                    "8 Agustus 2026",
+                    "Rp 212.900.000",
+                    "PKT-2025-01831",
+                    "-",
+                    "Non Kecil",
+                ],
+                [
+                    "[Test Tender] Penyusunan Laporan Keuangan Semester",
+                    "Jakarta",
+                    "Provinsi DKI Jakarta",
+                    "Jl. Medan Merdeka Selatan, Jakarta",
+                    "30 Juli 2026",
+                    "Rp 185.000.000",
+                    "PKT-2025-01777",
+                    "-",
+                    "Non Kecil",
+                ],
+                [
+                    "[QA RJA] Seleksi Jasa konsultasi perorangan Non Konstruksi",
+                    "Jakarta",
+                    "Provinsi DKI Jakarta",
+                    "Jl. Medan Merdeka Selatan, Jakarta",
+                    "10 Juli 2026",
+                    "Rp 568.309.938",
+                    "PKT-2024-01122",
+                    "-",
+                    "Non Kecil",
+                ],
+                [
+                    "Pembangunan Pusat Data Regional",
+                    "Surabaya",
+                    "Kementerian Komunikasi dan Digital",
+                    "Jl. Ketintang Baru, Surabaya",
+                    "21 Juni 2026",
+                    "Rp 7.250.000.000",
+                    "PKT-2024-00812",
+                    "-",
+                    "Non Kecil",
+                ],
+                [
+                    "Revitalisasi Sistem Informasi Perizinan",
+                    "Bandung",
+                    "Provinsi Jawa Barat",
+                    "Jl. Diponegoro No.22, Bandung",
+                    "10 Mei 2026",
+                    "Rp 3.920.000.000",
+                    "PKT-2024-00671",
+                    "-",
+                    "Non Kecil",
+                ],
+            ];
+            const runningAll = [
+                [
+                    "Pembangunan Sistem Monitoring Infrastruktur Nasional",
+                    "Jakarta",
+                    "Kementerian PUPR",
+                    "Jl. Pattimura No.20, Kebayoran Baru, Jakarta Selatan",
+                    "",
+                    "Rp 12.500.000.000",
+                    "PKT-2026-04411",
+                    "Sedang Berjalan",
+                    "Non Kecil",
+                ],
+                [
+                    "Modernisasi Dashboard Pengadaan Daerah",
+                    "Bandung",
+                    "Provinsi Jawa Barat",
+                    "Jl. Diponegoro No.22, Bandung",
+                    "",
+                    "Rp 6.250.000.000",
+                    "PKT-2026-04610",
+                    "Sedang Berjalan",
+                    "Non Kecil",
+                ],
+                [
+                    "Pengembangan Command Center Transportasi",
+                    "Jakarta",
+                    "Kementerian Perhubungan",
+                    "Jl. Medan Merdeka Barat No.8, Jakarta",
+                    "",
+                    "Rp 8.850.000.000",
+                    "PKT-2026-04701",
+                    "Sedang Berjalan",
+                    "Non Kecil",
+                ],
+                [
+                    "Integrasi Layanan Data Nasional",
+                    "Jakarta",
+                    "Kementerian Dalam Negeri",
+                    "Jl. Medan Merdeka Utara No.7, Jakarta",
+                    "",
+                    "Rp 4.900.000.000",
+                    "PKT-2026-04791",
+                    "Sedang Berjalan",
+                    "Non Kecil",
+                ],
+                [
+                    "Penguatan Sistem Pengadaan Daerah",
+                    "Semarang",
+                    "Provinsi Jawa Tengah",
+                    "Jl. Pahlawan No.9, Semarang",
+                    "",
+                    "Rp 3.750.000.000",
+                    "PKT-2026-04820",
+                    "Sedang Berjalan",
+                    "Non Kecil",
+                ],
+                [
+                    "Pembangunan Portal Pelayanan Publik",
+                    "Yogyakarta",
+                    "Kota Yogyakarta",
+                    "Jl. Kenari No.56, Yogyakarta",
+                    "",
+                    "Rp 2.950.000.000",
+                    "PKT-2026-04889",
+                    "Sedang Berjalan",
+                    "Non Kecil",
+                ],
+                [
+                    "Implementasi Analitik Pengadaan",
+                    "Tangerang",
+                    "Provinsi Banten",
+                    "KP3B Curug, Serang, Banten",
+                    "",
+                    "Rp 5.250.000.000",
+                    "PKT-2026-04933",
+                    "Sedang Berjalan",
+                    "Non Kecil",
+                ],
+            ];
+            const potentialContracts = [
+                [
+                    "Pembangunan Dashboard Monitoring Pengadaan",
+                    "Serang",
+                    "Provinsi Banten",
+                    "Kawasan Pusat Pemerintahan Provinsi Banten, Serang",
+                    "",
+                    "Rp 4.750.000.000",
+                    "PKT-2026-05122",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Pengembangan Platform Infrastruktur Daerah",
+                    "Bandung",
+                    "Provinsi Jawa Barat",
+                    "Jl. Diponegoro No.22, Bandung",
+                    "",
+                    "Rp 6.350.000.000",
+                    "PKT-2026-05288",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Integrasi Sistem Transportasi Nasional",
+                    "Jakarta",
+                    "Kementerian Perhubungan",
+                    "Jl. Medan Merdeka Barat No.8, Jakarta",
+                    "",
+                    "Rp 9.200.000.000",
+                    "PKT-2026-05307",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Modernisasi Portal Pengadaan",
+                    "Bogor",
+                    "Kabupaten Bogor",
+                    "Jl. Tegar Beriman, Cibinong",
+                    "",
+                    "Rp 2.850.000.000",
+                    "PKT-2026-05318",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Pengembangan Data Lake Pemerintah",
+                    "Jakarta",
+                    "Kementerian Keuangan",
+                    "Jl. Dr. Wahidin Raya, Jakarta",
+                    "",
+                    "Rp 7.100.000.000",
+                    "PKT-2026-05344",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Implementasi Monitoring Konstruksi",
+                    "Surabaya",
+                    "Provinsi Jawa Timur",
+                    "Jl. Pahlawan No.110, Surabaya",
+                    "",
+                    "Rp 5.600.000.000",
+                    "PKT-2026-05390",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Integrasi Sistem Perizinan Daerah",
+                    "Bandung",
+                    "Kota Bandung",
+                    "Jl. Wastukencana No.2, Bandung",
+                    "",
+                    "Rp 3.150.000.000",
+                    "PKT-2026-05401",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Dashboard Kinerja Infrastruktur",
+                    "Semarang",
+                    "Provinsi Jawa Tengah",
+                    "Jl. Pahlawan No.9, Semarang",
+                    "",
+                    "Rp 4.450.000.000",
+                    "PKT-2026-05422",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Pengembangan Sistem Logistik Nasional",
+                    "Jakarta",
+                    "Kementerian Perdagangan",
+                    "Jl. M.I. Ridwan Rais No.5, Jakarta",
+                    "",
+                    "Rp 8.250.000.000",
+                    "PKT-2026-05477",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Modernisasi Sistem Arsip Digital",
+                    "Yogyakarta",
+                    "Provinsi DI Yogyakarta",
+                    "Kompleks Kepatihan, Yogyakarta",
+                    "",
+                    "Rp 2.600.000.000",
+                    "PKT-2026-05503",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Pembangunan Command Center Daerah",
+                    "Makassar",
+                    "Kota Makassar",
+                    "Jl. Ahmad Yani No.2, Makassar",
+                    "",
+                    "Rp 5.950.000.000",
+                    "PKT-2026-05541",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+                [
+                    "Pengembangan Portal Data Terpadu",
+                    "Medan",
+                    "Provinsi Sumatera Utara",
+                    "Jl. Diponegoro No.30, Medan",
+                    "",
+                    "Rp 4.125.000.000",
+                    "PKT-2026-05598",
+                    "Berpotensi Berkontrak",
+                    "Non Kecil",
+                ],
+            ];
+            const bo = [
+                [
+                    "JOKO SUJATMIKO",
+                    "3273••••••••0004",
+                    "Pemilik Manfaat",
+                    "PT NUSANTARA KARYA UTAMA",
+                    "Direktur / Pemilik Manfaat",
+                    "NIK sama persis",
+                ],
+                [
+                    "ROY ROYADI",
+                    "3273••••••••0101",
+                    "Pengurus",
+                    "CV ARUNIKA KONSTRUKSI",
+                    "Pemilik Manfaat",
+                    "NIK sama persis",
+                ],
+            ];
+            const managerial = [
+                ["JOKO SUJATMIKO", "************0004", "***", "************3000", "Pemilik"],
+                ["ROY ROYADI", "************0101", "***", "************4000", "Pemilik"],
+                ["DAYAT", "************0011", "***", "************3200", "Pemilik"],
+                ["JOKO SUJATMIKO", "************0004", "***", "************3200", "Pengurus"],
+            ];
+            const experts = [
+                ["Yusran", "WNI", "auditor", "Tetap", "68 Bulan", "auditor"],
+                ["Ahmad", "WNI", "PPK", "Tetap", "30 Bulan", "PPK"],
+            ];
+
+            const blacklistHistory = [
+                [
+                    "SK-114/DH/2026",
+                    "Pemerintah Kota Bandung",
+                    "Tidak menyelesaikan pekerjaan sesuai kontrak",
+                    "10 Jan 2026",
+                    "10 Jan 2027",
+                    "Aktif",
+                ],
+                [
+                    "SK-028/DH/2022",
+                    "Kabupaten Bogor",
+                    "Dokumen pelaksanaan tidak sesuai ketentuan",
+                    "2 Mar 2022",
+                    "2 Mar 2023",
+                    "Selesai",
+                ],
+                [
+                    "SK-077/DH/2020",
+                    "Provinsi Jawa Barat",
+                    "Wanprestasi kontrak",
+                    "12 Mei 2020",
+                    "12 Mei 2021",
+                    "Selesai",
+                ],
+                [
+                    "SK-009/DH/2018",
+                    "Kota Bekasi",
+                    "Tidak memenuhi kewajiban kontrak",
+                    "3 Feb 2018",
+                    "3 Feb 2019",
+                    "Selesai",
+                ],
+            ];
+            const boHistory = [
+                [
+                    "JOKO SUJATMIKO",
+                    "3273••••••••0004",
+                    "Pemilik Manfaat",
+                    "PT NUSANTARA KARYA UTAMA",
+                    "Direktur / Pemilik Manfaat",
+                    "NIK sama persis",
+                ],
+                [
+                    "ROY ROYADI",
+                    "3273••••••••0101",
+                    "Pengurus",
+                    "CV ARUNIKA KONSTRUKSI",
+                    "Pemilik Manfaat",
+                    "NIK sama persis",
+                ],
+                ["DAYAT", "3273••••••••0011", "Pemilik", "PT SOLUSI INFRA UTAMA", "Pengurus", "NPWP sama persis"],
+                [
+                    "SUTRIANI",
+                    "3273••••••••4020",
+                    "Pengurus",
+                    "PT BUMI KARYA DIGITAL",
+                    "Pemilik Manfaat",
+                    "NIK sama persis",
+                ],
+            ];
+            const suppliers = [
+                ["DANUREKSA SARANA CIPTA", "Non Kecil", "41012 · Konstruksi Gedung Perkantoran"],
+                ["PT NUSANTARA KARYA UTAMA", "Non Kecil", "42101 · Konstruksi Jalan"],
+                ["CV ARUNIKA KONSTRUKSI", "Kecil", "41011 · Konstruksi Gedung Hunian"],
+                ["PT SOLUSI INFRA UTAMA", "Non Kecil", "42201 · Konstruksi Jaringan Telekomunikasi"],
+                ["PT BUMI KARYA DIGITAL", "Non Kecil", "62021 · Aktivitas Konsultasi Komputer"],
+            ];
+            function headerTitle(role, stage) {
+                document.querySelector("#roleLabel").textContent = role + " · " + stage;
+            }
+            function experienceTable(rows) {
+                return `<div class="table-wrap"><table class="profile-table"><thead><tr>
+ <th>Nama Tender</th><th>Lokasi</th><th>Instansi Pemberi Tugas dan Alamat</th><th>Tanggal Serah Terima</th><th>Nilai Kontrak dan No Kontrak</th><th>Keterangan</th><th>Klasifikasi</th>
+ </tr></thead><tbody>${rows
+     .map(
+         (r) => `<tr>
+ <td><div class="name">${r[0]}</div></td>
+ <td>${r[1]}</td>
+ <td><div>${r[2]}</div><div class="address">${r[3]}</div></td>
+ <td>${r[4] || "-"}</td>
+ <td><div>${r[5]}</div><div class="sub">No. ${r[6]}</div></td>
+ <td>${r[7] || "-"}</td>
+ <td>${r[8] || "-"}</td>
+ </tr>`
+     )
+     .join("")}</tbody></table></div>`;
+            }
+            function top5ExperienceBlock(rows, vmsLabel) {
+                const top = rows.slice(0, 5);
+                const remaining = Math.max(0, rows.length - 5);
+                return `<div>${experienceTable(top)}
+   <div class="actions" style="margin-top:10px">
+     ${remaining > 0 ? `<span class="sub">${remaining} data lainnya tersedia di VMS.</span>` : ""}
+     <button class="btn" onclick="redirect('${vmsLabel}')">Lihat Semua di VMS ↗</button>
+   </div>
+ </div>`;
+            }
+            let potentialPage = 1;
+            const potentialPageSize = 5;
+            function potentialTablePage() {
+                const start = (potentialPage - 1) * potentialPageSize;
+                const rows = potentialContracts.slice(start, start + potentialPageSize);
+                const totalPages = Math.ceil(potentialContracts.length / potentialPageSize);
+                return `<div>
+   <div class="table-wrap"><table class="profile-table"><thead><tr>
+    <th>Nama Tender</th><th>Lokasi</th><th>Instansi Pemberi Tugas dan Alamat</th><th>Tanggal Serah Terima</th><th>Nilai Kontrak dan No Kontrak</th><th>Keterangan</th><th>Klasifikasi</th><th>Aksi</th>
+   </tr></thead><tbody>${rows
+       .map(
+           (r) => `<tr>
+    <td><div class="name">${r[0]}</div></td><td>${r[1]}</td>
+    <td><div>${r[2]}</div><div class="address">${r[3]}</div></td>
+    <td>${r[4] || "-"}</td><td><div>${r[5]}</div><div class="sub">No. ${r[6]}</div></td>
+    <td>${r[7] || "-"}</td><td>${r[8] || "-"}</td>
+    <td><button class="btn" onclick="redirect('Detail Tender SPSE · ${r[6]}')">Lihat Detail Tender</button></td>
+   </tr>`
+       )
+       .join("")}</tbody></table></div>
+   <div class="actions" style="justify-content:space-between;margin-top:10px">
+     <span class="sub">Menampilkan ${start + 1}-${Math.min(start + rows.length, potentialContracts.length)} dari ${potentialContracts.length} data</span>
+     <div class="actions">
+       <button class="btn" ${potentialPage <= 1 ? "disabled" : ""} onclick="changePotentialPage(-1)">‹ Sebelumnya</button>
+       <span class="sub">Halaman ${potentialPage} / ${totalPages}</span>
+       <button class="btn" ${potentialPage >= totalPages ? "disabled" : ""} onclick="changePotentialPage(1)">Berikutnya ›</button>
+     </div>
+   </div>
+ </div>`;
+            }
+            function changePotentialPage(delta) {
+                const totalPages = Math.ceil(potentialContracts.length / potentialPageSize);
+                potentialPage = Math.min(totalPages, Math.max(1, potentialPage + delta));
+                const target = document.querySelector("#potentialTableContainer");
+                if (target) target.innerHTML = potentialTablePage();
+            }
+            window.changePotentialPage = changePotentialPage;
+
+            function summaryCard(label, value, desc) {
+                return `<div class="summary-box">
+                    <div class="summary-label">${label}</div>
+                    <div class="summary-value">${value}</div>
+                    <div class="summary-desc">${desc}</div>
+                </div>`;
+            }
+
+            function profilingSummarySection(title, description, sourceLabel, cards, buttonLabel, redirectLabel) {
+                return `<section class="card profile-only">
+                    <div class="card-head">
+                        <div>
+                            <h2>${title}</h2>
+                            <p>${description}</p>
+                        </div>
+                        <span class="profile-note">${sourceLabel}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="summary-grid">${cards.join("")}</div>
+                        <div class="summary-action">
+                            <button class="btn" onclick="redirect('${redirectLabel}')">${buttonLabel} ↗</button>
+                        </div>
+                    </div>
+                </section>`;
+            }
+
+            function profileSummaryCard(label, value, desc, extraClass="") {
+                return `<div class="profile-summary-card ${extraClass}">
+                    <div class="label">${label}</div>
+                    <div class="value">${value}</div>
+                    <div class="desc">${desc}</div>
+                </div>`;
+            }
+
+            function profilingSections() {
+                const activeBlacklist = blacklistHistory.some(x => x[5] === "Aktif");
+
+                return `<div class="section-label">Profiling Penyedia · Informasi Pendukung</div>
+
+                    <section class="card profile-only">
+                        <div class="card-head">
+                            <div><h2>Identitas Penyedia</h2><p>Detail identitas tetap dikelola pada VMS.</p></div>
+                            <span class="profile-note">Sumber VMS</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-direct">
+                                <div class="text">
+                                    <strong>DANUREKSA SARANA CIPTA</strong>
+                                    <span>Buka profil penyedia pada VMS untuk melihat informasi identitas lengkap.</span>
+                                </div>
+                                <button class="btn" onclick="redirect('VMS · Identitas Penyedia · DANUREKSA SARANA CIPTA')">Lihat Detail di VMS ↗</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card profile-only">
+                        <div class="card-head">
+                            <div><h2>Pengalaman Selesai 10 Tahun</h2><p>Ringkasan pengalaman selesai penyedia dalam periode Profiling.</p></div>
+                            <span class="profile-note">Sumber VMS</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-summary-row">
+                                ${profileSummaryCard("Total pekerjaan", completed.length, "Pengalaman selesai dalam periode Profiling")}
+                                ${profileSummaryCard("Periode", "1 Januari 2016 – 17 November 2026", "Periode pengalaman selesai 10 tahun")}
+                                ${profileSummaryCard("Total nilai kontrak", "Rp 14.016.209.938", "Akumulasi nilai kontrak pengalaman selesai")}
+                            </div>
+                            <div class="summary-action">
+                                <button class="btn" onclick="redirect('VMS · Pengalaman Selesai 10 Tahun')">Lihat Detail di VMS ↗</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card profile-only">
+                        <div class="card-head">
+                            <div><h2>Pekerjaan Berjalan (Semua)</h2><p>Ringkasan seluruh pekerjaan berjalan penyedia.</p></div>
+                            <span class="profile-note">Sumber VMS</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-summary-row">
+                                ${profileSummaryCard("Total pekerjaan", runningAll.length, "Seluruh pekerjaan yang masih berstatus berjalan")}
+                                ${profileSummaryCard("Periode", "Per 17 November 2026", "Snapshot pekerjaan berjalan pada saat data ditampilkan")}
+                                ${profileSummaryCard("Total nilai kontrak", "Rp 49.450.000.000", "Akumulasi nilai kontrak pekerjaan berjalan")}
+                            </div>
+                            <div class="summary-action">
+                                <button class="btn" onclick="redirect('VMS · Pekerjaan Berjalan')">Lihat Detail di VMS ↗</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card profile-only">
+                        <div class="card-head">
+                            <div><h2>Pekerjaan Berpotensi Berkontrak</h2><p>Data ditampilkan langsung di SPSE. Maksimal 5 data per halaman.</p></div>
+                            <span class="profile-note">Sumber SPSE</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-summary-row two" style="margin-bottom:12px">
+                                ${profileSummaryCard("Total paket tender", potentialContracts.length, "Seluruh paket berpotensi berkontrak")}
+                                ${profileSummaryCard("Total nilai paket tender", "Rp 64.375.000.000", "Akumulasi nilai seluruh paket berpotensi berkontrak")}
+                            </div>
+                            <div id="potentialTableContainer">${potentialTablePage()}</div>
+                        </div>
+                    </section>
+
+                    <section class="card profile-only">
+                        <div class="card-head">
+                            <div><h2>Riwayat Daftar Hitam</h2><p>Ringkasan riwayat daftar hitam penyedia.</p></div>
+                            <span class="profile-note">Sumber Daftar Hitam INAPROC</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-summary-row two">
+                                ${profileSummaryCard("Jumlah riwayat ditemukan", blacklistHistory.length, "Seluruh record pada source")}
+                                ${profileSummaryCard("Status aktif", activeBlacklist ? "Ada" : "Tidak Ada", activeBlacklist ? "Terdapat riwayat daftar hitam yang masih aktif" : "Tidak terdapat riwayat aktif", activeBlacklist ? "status-active" : "")}
+                            </div>
+                            <div class="summary-action">
+                                <button class="btn" onclick="redirectBlacklist()">Lihat Detail Riwayat ↗</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card profile-only">
+                        <div class="card-head">
+                            <div><h2>Rata-rata Penilaian Kinerja 4 Tahun</h2><p>Nilai/detail tetap dilihat pada halaman source.</p></div>
+                            <span class="profile-note">Sumber Penilaian · URL TBD</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-direct">
+                                <div class="text">
+                                    <strong>Detail penilaian tersedia pada source</strong>
+                                    <span>SPSE tidak menghitung atau menampilkan ulang nilai pada halaman ini.</span>
+                                </div>
+                                <button class="btn" onclick="redirect('Riwayat Penilaian Penyedia · filter nama otomatis')">Lihat Detail Penilaian ↗</button>
+                            </div>
+                        </div>
+                    </section>`;
+            }
+
+            function basePage(role, stage, eligible) {
+                headerTitle(role, stage);
+                return `<div class="shell"><div class="breadcrumb">Beranda › Informasi Tender › Dokumen Kualifikasi & Profil Penyedia</div><div class="title-row"><div><h1>Persyaratan Kualifikasi Peserta dan Profil Penyedia</h1><p>[QA][Surat] Tender nilai Rp 500 Miliar Konsultansi Penyusunan Rencana Induk Jaringan...</p></div><div class="actions"><button class="btn">Panduan</button><button class="btn" onclick="go('print')">Cetak Dokumen Kualifikasi</button></div></div>
+ ${eligible ? `<div class="notice"><strong>Informasi Profiling Penyedia</strong>Section berpenanda ungu merupakan informasi pendukung dari sistem terkait dan bukan bagian dari data yang disubmit penyedia pada Dokumen Kualifikasi.</div>` : `<div class="notice lock"><strong>Profiling Penyedia belum tersedia pada tahap ini</strong>${role.startsWith("Pokja") ? "Akses tersedia mulai tahap Pembukaan Dokumen Kualifikasi." : "Akses PPK tersedia pada tahap Penandatanganan Kontrak."}</div>`}
+ <section class="card"><div class="card-head"><div><h2>Identitas Peserta</h2><p>Data identitas peserta pada Dokumen Kualifikasi.</p></div></div><div class="card-body"><div class="field-grid"><div class="field"><label>Nama</label><strong>DANUREKSA SARANA CIPTA</strong></div><div class="field"><label>Bentuk Usaha</label><strong>PERUSAHAAN_TERBATAS</strong></div><div class="field"><label>NPWP</label><strong>0032005415015000</strong></div><div class="field"><label>Alamat</label><strong>Jl. no sekolah kalibogor</strong></div><div class="field"><label>Kode Pos</label><strong>12210</strong></div><div class="field"><label>Telepon</label><strong>-</strong></div></div></div></section>
+ <section class="card"><div class="card-head"><h2>Izin Usaha</h2></div><div class="card-body"><div class="field-grid"><div class="field"><label>NIB</label><strong>9120311015384</strong></div><div class="field"><label>Status</label><strong>Semur Hidup</strong></div><div class="field"><label>Kualifikasi</label><strong>Non Kecil</strong></div></div></div></section>
+ <section class="card"><div class="card-head"><div><h2>Manajerial</h2><p>Data manajerial dari Dokumen Kualifikasi.</p></div></div><div class="card-body">
+ <div class="table-wrap"><table><thead><tr><th>Nama</th><th>KTP</th><th>Alamat</th><th>NPWP</th><th>Peran</th></tr></thead><tbody>
+ ${managerial.map((x) => `<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join("")}
+ </tbody></table></div></div></section>
+ <section class="card"><div class="card-head"><div><h2>Tenaga Ahli</h2><p>Data tenaga ahli dari Dokumen Kualifikasi.</p></div></div><div class="card-body">
+ <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Kewarganegaraan</th><th>Jabatan</th><th>Status Pegawai</th><th>Pengalaman Kerja</th><th>Profesi/Keahlian</th></tr></thead><tbody>
+ ${experts.map((x) => `<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join("")}
+ </tbody></table></div>
+ <div class="match-alert"><div class="icon">×</div><div><ul>
+ <li>Terdapat kesamaan data Nama: <b>Yusran</b>, NPWP pada <b>SOLUSI UTAMA KONSULTAN</b></li>
+ <li>Terdapat kesamaan data Nama: <b>Yusran</b>, NPWP pada <b>PERUSAHAAN PERSEROAN (PERSERO) PT. ADHI KARYA</b></li>
+ </ul></div></div>
+ </div></section>
+ <section class="card"><div class="card-head"><h2>Pengalaman Pekerjaan</h2><p>Data yang disubmit penyedia pada Dokumen Kualifikasi</p></div><div class="card-body">${experienceTable(completed.slice(0, 3))}</div></section>
+ <section class="card"><div class="card-head"><h2>Pekerjaan Sedang Berjalan</h2><p>Data yang disubmit penyedia pada Dokumen Kualifikasi</p></div><div class="card-body">${experienceTable([["Penyusunan komersial - test bel", "Jakarta", "LKPP", "Kompleks Rasuna Epicentrum, Jakarta", "29 November 2026", "Rp 120.000.000", "PKT-SUBMIT-01", "-", "konstruksi"]])}</div></section>
+<section class="card"><div class="card-head"><h2>Peralatan</h2></div><div class="card-body"><div class="field-grid"><div class="field"><label>Nama Alat</label><strong>Truck</strong></div><div class="field"><label>Jumlah / Kapasitas</label><strong>45</strong></div><div class="field"><label>Kondisi</label><strong>Baik</strong></div></div></div></section>
+ ${eligible ? profilingSections() : ""}
+ </div>`;
+            }
+
+            function entryPoint2() {
+                headerTitle("Agus Iswahyudi", "Anggota Pokja Pemilihan");
+                return `<div class="shell">
+                    <div class="breadcrumb">Beranda <span>›</span> Informasi Tender <span>›</span> Evaluasi <span>›</span> Detail Peserta</div>
+
+                    <div style="display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:18px">
+                        <div style="padding:10px 0;color:#667085">Informasi Tender</div>
+                        <div style="padding:10px 0;color:#667085">Pertanyaan & Penjelasan</div>
+                        <div style="padding:10px 0;color:#667085">Penawaran Peserta</div>
+                        <div style="padding:10px 0;font-weight:800;border-bottom:3px solid var(--red)">Evaluasi</div>
+                        <div style="padding:10px 0;color:#667085">Sanggahan</div>
+                    </div>
+
+                    <section class="card">
+                        <div class="card-head">
+                            <div><h2>Detail Evaluasi Peserta</h2><p>ASURANSI SINAR MAS</p></div>
+                            <button class="btn" onclick="go('pokja-list')">← Kembali ke Hasil Evaluasi</button>
+                        </div>
+                        <div class="card-body">
+                            <div style="display:grid;grid-template-columns:230px 1fr;gap:8px 18px;align-items:start;margin-bottom:16px">
+                                <strong>Nama Peserta</strong><span>ASURANSI SINAR MAS</span>
+                                <strong>Penyedia OAP</strong><span>Tidak</span>
+                                <strong>Lokasi Penyedia</strong><span>Jakarta</span>
+                                <strong>Data Kualifikasi dan Profil Penyedia</strong><span><button class="spse-name-link" onclick="go('pokja-eligible')">Lihat Detail</button></span>
+                                <strong>Masa Berlaku Penawaran</strong><span>60 hari</span>
+                                <strong>Penawaran Harga</strong><span><button class="btn">Detail</button></span>
+                            </div>
+
+                            <div class="notice">
+                                <strong>Profiling Penyedia</strong>
+                                Profiling tersedia di dalam Dokumen Kualifikasi sebagai informasi pendukung. Klik <b>Dokumen Kualifikasi</b> untuk membuka data existing dan summary Profiling Penyedia.
+                            </div>
+
+                            <div style="border:1px solid var(--line);border-radius:7px;overflow:hidden">
+                                <div style="display:flex;gap:26px;padding:0 14px;border-bottom:1px solid var(--line)">
+                                    <div style="padding:12px 0;font-weight:800;border-bottom:3px solid var(--red)">Evaluasi Administrasi</div>
+                                    <div style="padding:12px 0;color:#667085;font-weight:700">Evaluasi Kualifikasi</div>
+                                    <div style="padding:12px 0;color:#667085;font-weight:700">Evaluasi Teknis</div>
+                                    <div style="padding:12px 0;color:#667085;font-weight:700">Evaluasi Harga/Biaya</div>
+                                    <div style="padding:12px 0;color:#667085;font-weight:700">Pembuktian Kualifikasi</div>
+                                </div>
+                                <div style="padding:14px">
+                                    <div class="table-wrap">
+                                        <table>
+                                            <thead><tr><th>Persyaratan</th><th>Memenuhi</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>Masa Berlaku Penawaran</td><td>☑</td></tr>
+                                                <tr><td>Surat Penawaran</td><td>☑</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>`;
+            }
+
+
+            function pokjaParticipantListPage() {
+                headerTitle("Agus Iswahyudi", "Anggota Pokja Pemilihan");
+                const peserta = [
+                    ["ASURANSI SINAR MAS", "Rp. 880.000.000,00", "Rp. 880.000.000,00", true],
+                    ["KIRAI ABADI JAYA", "Rp. 919.000.000,00", "Rp. 919.000.000,00", false],
+                    ["DANUREKSA SARANA CIPTA", "Rp. 912.500.000,00", "Rp. 912.500.000,00", false],
+                    ["PT NUSANTARA KARYA UTAMA", "Rp. 915.000.000,00", "Rp. 915.000.000,00", false]
+                ];
+
+                return `<div class="spse-page">
+                    <div class="spse-breadcrumb">Beranda &nbsp;›&nbsp; Informasi Tender</div>
+
+                    <div class="spse-tabs">
+                        <div class="spse-tab">Informasi Tender</div>
+                        <div class="spse-tab">Pertanyaan <span class="badge">1</span> &amp; Penjelasan <span class="badge">0</span></div>
+                        <div class="spse-tab">Penawaran Peserta</div>
+                        <div class="spse-tab active">Evaluasi</div>
+                        <div class="spse-tab">Sanggahan <span class="badge">0</span></div>
+                    </div>
+
+                    <section class="spse-main-card">
+                        <div class="spse-title">Evaluasi [QA-IRMA] Tender autocreate</div>
+
+                        <div class="spse-info">
+                            <div class="i">i</div>
+                            <div>Klik pada <b>Nama Peserta</b> untuk melakukan evaluasi</div>
+                        </div>
+
+                        <div class="spse-meta">
+                            <strong>Kode Tender</strong><span>01KVCACJ83XBRGSBT5S79K47NE</span>
+                            <strong>Nama Paket</strong><span>[QA-IRMA] Tender autocreate</span>
+                            <strong>Nilai HPS</strong><span>Rp. 920.000.000,00</span>
+                            <strong>Nilai Pagu</strong><span>Rp. 989.217.000,00</span>
+                        </div>
+
+                        <div class="spse-panel">
+                            <div class="spse-panel-title">Hasil Evaluasi</div>
+                            <div class="spse-table-wrap">
+                                <table class="spse-eval-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:40px">Pilih</th>
+                                            <th style="width:50px">No</th>
+                                            <th>Nama Peserta</th>
+                                            <th>Harga Penawaran</th>
+                                            <th>Harga Terkoreksi</th>
+                                            <th><span class="spse-status">A</span></th>
+                                            <th><span class="spse-status k">K</span></th>
+                                            <th><span class="spse-status">T</span></th>
+                                            <th><span class="spse-status h">H</span></th>
+                                            <th><span class="spse-status b">B</span></th>
+                                            <th><span class="spse-status p">P</span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${peserta.map((p,i)=>`
+                                            <tr>
+                                                <td><input class="compare-checkbox pokja-compare-check" type="checkbox" value="${i}" onchange="updatePokjaComparisonSelection()"></td>
+                                                <td>${i+1}</td>
+                                                <td><button type="button" class="spse-name-link" onclick="go('entry2')">${p[0]}</button></td>
+                                                <td>${p[1]}</td>
+                                                <td>${p[2]}</td>
+                                                <td><span class="spse-check">✓</span></td>
+                                                <td><span class="spse-check">✓</span></td>
+                                                <td><span class="spse-check">✓</span></td>
+                                                <td><span class="spse-check">✓</span></td>
+                                                <td><span class="spse-check">✓</span></td>
+                                                <td>${p[3] ? '<span class="spse-star">☆</span>' : ''}</td>
+                                            </tr>`).join("")}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="spse-legend">
+                                <span><span class="spse-status">A</span> Evaluasi Administrasi</span>
+                                <span><span class="spse-status k">K</span> Evaluasi Kualifikasi</span>
+                                <span><span class="spse-status">T</span> Evaluasi Teknis</span>
+                                <span><span class="spse-status h">H</span> Evaluasi Harga/Biaya</span>
+                                <span><span class="spse-status b">B</span> Pembuktian Kualifikasi</span>
+                                <span><span class="spse-status p">P</span> Pemenang</span>
+                            </div>
+
+                            <div class="spse-compare">
+                                <div>
+                                    <div class="selection-count" id="compareSelectionCount">0 peserta dipilih</div>
+                                    <div class="hint">Pilih minimal 2 dan maksimal 5 peserta untuk membandingkan Profiling Penyedia.</div>
+                                </div>
+                                <button id="compareSelectedBtn" class="btn primary" disabled onclick="openSelectedComparison()">Bandingkan Profiling Penyedia</button>
+                            </div>
+                        </div>
+
+                        <div class="spse-panel spse-approval">
+                            <div class="spse-panel-title">Status Persetujuan</div>
+                            <div class="spse-table-wrap" style="padding-bottom:12px">
+                                <table class="spse-eval-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Anggota Pokja Pemilihan</th>
+                                            <th>Status</th>
+                                            <th>Tanggal</th>
+                                            <th>Alasan Tidak Setuju</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><span style="color:#315fd4">Najwa Yuliarti</span></td><td>✓</td><td>16 Agustus 2026 03:06</td><td></td></tr>
+                                        <tr><td><span style="color:#315fd4">Agus Iswahyudi</span></td><td>✓</td><td>16 Agustus 2026 03:10</td><td></td></tr>
+                                        <tr><td><span style="color:#315fd4">Zelaya Susanti</span></td><td>✓</td><td>16 Agustus 2026 03:12</td><td></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>`;
+            }
+
+
+            function qualificationParticipantListPage() {
+                headerTitle("Agus Iswahyudi", "Anggota Pokja Pemilihan");
+
+                const peserta = [
+                    ["KALEMBO ADE MAUTAMA", "Tidak", "Jakarta Selatan", "Lengkap"],
+                    ["DANUREKSA SARANA CIPTA", "Tidak", "Jakarta Selatan", "Lengkap"],
+                    ["PT NUSANTARA KARYA UTAMA", "Tidak", "Jakarta", "Lengkap"],
+                    ["CV ARUNIKA KONSTRUKSI", "Tidak", "Bandung", "Lengkap"],
+                    ["PT SOLUSI INFRA UTAMA", "Tidak", "Jakarta", "Lengkap"],
+                    ["PT BUMI KARYA DIGITAL", "Tidak", "Tangerang", "Lengkap"]
+                ];
+
+                return `<div class="shell">
+                    <div class="breadcrumb">
+                        Beranda <span>›</span> Informasi Tender <span>›</span> Evaluasi
+                        <span>›</span> Detail Evaluasi <span>›</span> Data Kualifikasi
+                    </div>
+
+                    <div class="title-row">
+                        <div>
+                            <h1>Dokumen Kualifikasi Peserta</h1>
+                            <p>Pilih peserta untuk membuka Dokumen Kualifikasi individual atau bandingkan Profiling beberapa peserta.</p>
+                        </div>
+                        <button class="btn" onclick="go('entry2')">← Kembali ke Detail Evaluasi</button>
+                    </div>
+
+                    <div class="notice">
+                        <strong>Entry Point Profiling Penyedia</strong>
+                        Klik <b>Detail</b> untuk membuka Dokumen Kualifikasi + Profiling Summary peserta.
+                        Untuk comparison, pilih minimal 2 dan maksimal 5 peserta lalu klik <b>Bandingkan Profiling Penyedia</b>.
+                    </div>
+
+                    <section class="card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Daftar Peserta</h2>
+                                <p>Daftar peserta pada paket yang dapat dilihat Data Kualifikasinya oleh Pokja.</p>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="selection-bar">
+                                <div class="left">
+                                    <span class="selection-count" id="qualificationCompareSelectionCount">0 peserta dipilih</span>
+                                    <span class="sub">Minimal 2, maksimal 5 peserta</span>
+                                </div>
+                                <button
+                                    id="qualificationCompareBtn"
+                                    class="btn primary"
+                                    disabled
+                                    onclick="openQualificationComparison()"
+                                >
+                                    Bandingkan Profiling Penyedia
+                                </button>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th style="width:42px">Pilih</th>
+                                            <th>No</th>
+                                            <th>Nama Peserta</th>
+                                            <th>Penyedia OAP</th>
+                                            <th>Lokasi Penyedia</th>
+                                            <th>Status Data Kualifikasi</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${peserta.map((p,i)=>`
+                                            <tr>
+                                                <td>
+                                                    <input
+                                                        class="compare-checkbox qualification-compare-check"
+                                                        type="checkbox"
+                                                        value="${i}"
+                                                        onchange="updateQualificationComparisonSelection()"
+                                                    >
+                                                </td>
+                                                <td>${i+1}</td>
+                                                <td><b>${p[0]}</b></td>
+                                                <td>${p[1]}</td>
+                                                <td>${p[2]}</td>
+                                                <td><span class="badge green">${p[3]}</span></td>
+                                                <td>
+                                                    <button class="btn" onclick="go('pokja-eligible')">
+                                                        Detail
+                                                    </button>
+                                                </td>
+                                            </tr>`).join("")}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="sub" style="margin-top:8px">
+                                Tombol Detail membuka Dokumen Kualifikasi individual. Checkbox hanya digunakan untuk comparison Profiling Penyedia.
+                            </div>
+                        </div>
+                    </section>
+                </div>`;
+            }
+
+            function updateQualificationComparisonSelection() {
+                const checks = [...document.querySelectorAll(".qualification-compare-check")];
+                const selected = checks.filter((x) => x.checked);
+                const count = selected.length;
+
+                const label = document.querySelector("#qualificationCompareSelectionCount");
+                const button = document.querySelector("#qualificationCompareBtn");
+
+                if (label) label.textContent = `${count} peserta dipilih`;
+                if (button) button.disabled = count < 2 || count > 5;
+
+                checks.forEach((x) => {
+                    if (!x.checked) x.disabled = count >= 5;
+                });
+
+                if (count < 5) {
+                    checks.forEach((x) => (x.disabled = false));
+                }
+            }
+
+            function openQualificationComparison() {
+                const selected = [...document.querySelectorAll(".qualification-compare-check:checked")];
+                if (selected.length < 2 || selected.length > 5) return;
+                go("compare");
+            }
+
+            window.updateQualificationComparisonSelection = updateQualificationComparisonSelection;
+            window.openQualificationComparison = openQualificationComparison;
+
+            function updatePokjaComparisonSelection() {
+                const checks = [...document.querySelectorAll(".pokja-compare-check")];
+                const selected = checks.filter((x) => x.checked);
+                const count = selected.length;
+
+                const label = document.querySelector("#compareSelectionCount");
+                const button = document.querySelector("#compareSelectedBtn");
+                if (label) label.textContent = `${count} peserta dipilih`;
+                if (button) button.disabled = count < 2 || count > 5;
+
+                checks.forEach((x) => {
+                    if (!x.checked) x.disabled = count >= 5;
+                });
+
+                if (count < 5) {
+                    checks.forEach((x) => (x.disabled = false));
+                }
+            }
+
+            function openSelectedComparison() {
+                const selected = [...document.querySelectorAll(".pokja-compare-check:checked")];
+                if (selected.length < 2 || selected.length > 5) return;
+                go("compare");
+            }
+
+            window.updatePokjaComparisonSelection = updatePokjaComparisonSelection;
+            window.openSelectedComparison = openSelectedComparison;
+
+            function ppkEntryPage() {
+                headerTitle("Paris Yolanda", "PPK · SPPBJ");
+                return `<div class="shell">
+                    <div class="breadcrumb">Beranda <span>›</span> Informasi Tender <span>›</span> SPPBJ</div>
+
+                    <div class="title-row">
+                        <div>
+                            <h1>Surat Penunjukan Penyedia Barang/Jasa</h1>
+                            <p>[QA-IRMA] Tender autocreate</p>
+                        </div>
+                    </div>
+
+                    <section class="card">
+                        <div class="card-head"><div><h2>Penyedia Pemenang</h2><p>PPK hanya memiliki akses ke penyedia pemenang pada tahap SPPBJ.</p></div></div>
+                        <div class="card-body">
+                            <div style="display:grid;grid-template-columns:220px 1fr;gap:10px 18px">
+                                <strong>Nama Penyedia</strong><span>ASURANSI SINAR MAS</span>
+                                <strong>Harga Terkoreksi</strong><span>Rp. 880.000.000,00</span>
+                                <strong>Status</strong><span><span class="badge green">Pemenang</span></span>
+                                <strong>Data Kualifikasi</strong>
+                                <span><button class="btn primary" onclick="go('ppk-eligible')">Dokumen Kualifikasi</button></span>
+                            </div>
+
+                            <div class="notice" style="margin-top:14px;margin-bottom:0">
+                                <strong>Entry Point PPK</strong>
+                                PPK dapat membuka Dokumen Kualifikasi + Profiling Penyedia untuk pemenang. Fitur perbandingan tidak tersedia untuk PPK.
+                            </div>
+                        </div>
+                    </section>
+                </div>`;
+            }
+
+
+            function printPage() {
+                headerTitle("Pokja Pemilihan", "Cetak Dokumen Kualifikasi");
+                return `<div class="print-sheet">
+ <h1>Dokumen Kualifikasi Peserta</h1><div class="sub">DANUREKSA SARANA CIPTA · ID Paket 2026-118204</div>
+ <div class="print-meta"><div><b>Nama Penyedia</b>DANUREKSA SARANA CIPTA</div><div><b>NIB</b>9120311015384</div><div><b>NPWP</b>0032005415015000</div></div>
+ <h2>Manajerial</h2><div class="table-wrap"><table><thead><tr><th>Nama</th><th>KTP</th><th>Alamat</th><th>NPWP</th><th>Peran</th></tr></thead><tbody>${managerial.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join("")}</tbody></table></div>
+ <h2>Tenaga Ahli</h2><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Kewarganegaraan</th><th>Jabatan</th><th>Status Pegawai</th><th>Pengalaman Kerja</th><th>Profesi/Keahlian</th></tr></thead><tbody>${experts.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join("")}</tbody></table></div>
+ <div class="match-alert"><div class="icon">×</div><div><ul><li>Terdapat kesamaan data Nama: <b>Yusran</b>, NPWP pada <b>SOLUSI UTAMA KONSULTAN</b></li><li>Terdapat kesamaan data Nama: <b>Yusran</b>, NPWP pada <b>PERUSAHAAN PERSEROAN (PERSERO) PT. ADHI KARYA</b></li></ul></div></div>
+ <h2>Pengalaman Pekerjaan yang Disubmit</h2>${experienceTable(completed.slice(0, 3))}
+ <h2>Profiling Penyedia — Pengalaman Selesai 10 Tahun</h2><p>Ringkasan: 7 pengalaman selesai dalam periode Profiling. Detail lengkap tersedia di VMS.</p>
+ <h2>Profiling Penyedia — Pekerjaan Berjalan (Semua)</h2><p>Ringkasan: 7 pekerjaan berjalan. Detail lengkap tersedia di VMS.</p>
+ <h2>Profiling Penyedia — Pekerjaan Berpotensi Berkontrak</h2>${experienceTable(potentialContracts.slice(0, 10))}<p>Menampilkan maksimal 10 data pada halaman cetak.</p>
+ <h2>Profiling Penyedia — Riwayat Daftar Hitam</h2><p>Detail tersedia pada Daftar Hitam INAPROC. Tautan cetak tidak memuat halaman eksternal.</p>
+ <h2>Profiling Penyedia — Rata-rata Penilaian Kinerja 4 Tahun</h2><p>Detail tersedia pada halaman Riwayat Penilaian Penyedia. URL TBD.</p>
+ <div class="actions" style="margin-top:18px"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn" onclick="go('pokja-eligible')">Kembali</button></div>
+ </div>`;
+            }
+            function comparePage() {
+                headerTitle("Pokja Pemilihan", "Bandingkan Profiling Penyedia");
+                const ids = [0, 1, 2, 3, 4];
+
+                const row = (label, vals) =>
+                    `<div class="cc label">${label}</div>${vals.map((v) => `<div class="cc">${v}</div>`).join("")}`;
+
+                const listBlock = (items, formatter, groupKey) => {
+                    const visible = items.slice(0, 3);
+                    const extra = items.slice(3);
+                    return `<div class="compare-list">
+     ${visible.map((x) => `<div class="compare-item">${formatter(x)}</div>`).join("")}
+     ${extra.map((x) => `<div class="compare-item compare-hidden hidden ${groupKey}-extra">${formatter(x)}</div>`).join("")}
+   </div>`;
+                };
+
+                const experienceFor = (idx) => {
+                    const rows = completed.slice(0, Math.min(completed.length, 4 + (idx % 3)));
+                    return listBlock(
+                        rows,
+                        (x) =>
+                            `<strong>${x[0]}</strong><span>${x[2]}</span><span>Serah Terima ${x[4]} · ${x[5]}</span>`,
+                        "exp"
+                    );
+                };
+
+                const runningFor = (idx) => {
+                    const rows = runningAll.slice(0, Math.min(runningAll.length, 4 + ((idx + 1) % 3)));
+                    return listBlock(
+                        rows,
+                        (x) => `<strong>${x[0]}</strong><span>${x[2]}</span><span>${x[5]} · ${x[7]}</span>`,
+                        "run"
+                    );
+                };
+
+                const potentialFor = (idx) => {
+                    const rows = potentialContracts.slice(0, Math.min(potentialContracts.length, 4 + (idx % 4)));
+                    return listBlock(
+                        rows,
+                        (x) =>
+                            `<strong>${x[0]}</strong><span>${x[2]}</span><span>${x[5]} · ${x[7]}</span><span>ID ${x[6]}</span>`,
+                        "pot"
+                    );
+                };
+
+                const blacklistFor = (idx) => {
+                    if (idx === 2) return `<span class="sub">Data belum tersedia</span>`;
+                    const rows = idx === 1 ? [] : blacklistHistory.slice(0, idx === 0 ? 4 : 3);
+                    if (!rows.length) return `<span class="sub">Tidak ditemukan record</span>`;
+                    return listBlock(
+                        rows,
+                        (x) =>
+                            `<strong>${x[0]} · ${x[5]}</strong><span>${x[1]}</span><span>${x[3]} – ${x[4]}</span><span>${x[2]}</span>`,
+                        "bl"
+                    );
+                };
+
+                const boFor = (idx) => {
+                    const rows = boHistory.filter((x, i) => i % 5 === idx || idx === 0).slice(0, idx === 0 ? 4 : 3);
+                    if (!rows.length) return `<span class="sub">Tidak ditemukan kesamaan</span>`;
+                    return listBlock(
+                        rows,
+                        (x) => `<strong>${x[0]}</strong><span>${x[2]} ↔ ${x[3]}</span><span>${x[4]} · ${x[5]}</span>`,
+                        "bo"
+                    );
+                };
+
+                const sectionHeader = (title, key) => {
+                    return `<div class="cs" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <span>${title}</span>
+      <button class="btn" onclick="toggleCompareSection('${key}',this)">Tampilkan semua</button>
+   </div>`;
+                };
+
+                return `<div class="shell">
+   <div class="breadcrumb">Beranda › Informasi Tender › Bandingkan Profiling Penyedia</div>
+   <div class="title-row">
+     <div>
+       <h1>Bandingkan Profiling Penyedia</h1>
+       <p>Maksimal 5 penyedia dalam satu proses perbandingan. Semua informasi ditampilkan dalam satu halaman.</p>
+     </div>
+     <button class="btn" onclick="go('pokja-eligible')">Kembali ke Dokumen Kualifikasi</button>
+   </div>
+
+   <div class="notice">
+     <strong>Informasi pendukung</strong>
+     Perbandingan tidak memberikan skor risiko, ranking, rekomendasi, keputusan lulus/gugur, atau kesimpulan pelanggaran.
+   </div>
+
+   <section class="card">
+     <div class="card-head"><div><h2>5 Penyedia Dipilih</h2><p>Batas maksimal perbandingan: 5 penyedia.</p></div></div>
+     <div class="card-body">
+       <div class="compare-grid five">
+         <div class="cc label">Data</div>
+         ${ids.map((i) => `<div class="cc head">${suppliers[i][0]}<div class="sub">${suppliers[i][1]}</div></div>`).join("")}
+
+         <div class="cs">Identitas & Kualifikasi</div>
+         ${row(
+             "Kualifikasi",
+             ids.map((i) => suppliers[i][1])
+         )}
+         ${row(
+             "KBLI",
+             ids.map((i) => suppliers[i][2])
+         )}
+
+         ${sectionHeader("Pengalaman Selesai 10 Tahun", "exp")}
+         ${row(
+             "Daftar Pengalaman",
+             ids.map((i) => experienceFor(i))
+         )}
+
+         ${sectionHeader("Pekerjaan Berjalan (Semua)", "run")}
+         ${row(
+             "Daftar Pekerjaan",
+             ids.map((i) => runningFor(i))
+         )}
+
+         ${sectionHeader("Pekerjaan Berpotensi Berkontrak", "pot")}
+         ${row(
+             "Daftar Paket",
+             ids.map((i) => potentialFor(i))
+         )}
+
+         ${sectionHeader("Riwayat Daftar Hitam", "bl")}
+         ${row(
+             "Riwayat",
+             ids.map((i) => blacklistFor(i))
+         )}
+
+         ${sectionHeader("Kesamaan Pemilik Manfaat", "bo")}
+         ${row(
+             "Riwayat Kesamaan",
+             ids.map((i) => boFor(i))
+         )}
+       </div>
+     </div>
+   </section>
+ </div>`;
+            }
+
+            function toggleCompareSection(key, button) {
+                const items = document.querySelectorAll("." + key + "-extra");
+                if (!items.length) {
+                    button.style.display = "none";
+                    return;
+                }
+                const opening = [...items].some((x) => x.classList.contains("hidden"));
+                items.forEach((x) => x.classList.toggle("hidden", !opening));
+                button.textContent = opening ? "Tutup data tambahan" : "Tampilkan semua";
+            }
+            window.toggleCompareSection = toggleCompareSection;
+
+            function redirect(label) {
+                alert("Simulasi redirect ke: " + label);
+            }
+            function redirectBlacklist() {
+                alert("Simulasi redirect ke daftar-hitam.inaproc.id dengan filter nama: DANUREKSA SARANA CIPTA");
+            }
+            function render(view) {
+                document.querySelectorAll(".pbtn").forEach((b) => b.classList.toggle("active", b.dataset.s === view));
+                if (view === "compare") {
+                    document.querySelector("#app").innerHTML = comparePage();
+                    return;
+                }
+                if (view === "pokja-list") {
+                    document.querySelector("#app").innerHTML = pokjaParticipantListPage();
+                    return;
+                }
+                if (view === "entry2") {
+                    document.querySelector("#app").innerHTML = entryPoint2();
+                    return;
+                }
+                if (view === "ppk-entry") {
+                    document.querySelector("#app").innerHTML = ppkEntryPage();
+                    return;
+                }
+                if (view === "print") {
+                    document.querySelector("#app").innerHTML = printPage();
+                    return;
+                }
+                const cfg = {
+                    "pokja-eligible": ["Pokja Pemilihan", "Pembukaan Dokumen Kualifikasi", true],
+                    "pokja-before": ["Pokja Pemilihan", "Sebelum Pembukaan Dokumen Kualifikasi", false],
+                    "ppk-eligible": ["PPK", "Penandatanganan Kontrak", true],
+                    "ppk-before": ["PPK", "Sebelum Penandatanganan Kontrak", false],
+                }[view] || ["Pokja Pemilihan", "Pembukaan Dokumen Kualifikasi", true];
+                document.querySelector("#app").innerHTML = basePage(cfg[0], cfg[1], cfg[2]);
+            }
+            function go(v) {
+                history.pushState({}, "", "#" + v);
+                render(v);
+            }
+            window.go = go;
+            window.redirect = redirect;
+            window.redirectBlacklist = redirectBlacklist;
+            document.querySelectorAll(".pbtn").forEach((b) => (b.onclick = () => go(b.dataset.s)));
+            window.onpopstate = () => render(location.hash.slice(1)||"pokja-list");
+            render(location.hash.slice(1)||"pokja-list");
+        </script>
+    </body>
+</html>
